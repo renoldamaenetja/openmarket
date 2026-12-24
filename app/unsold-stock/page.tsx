@@ -4,8 +4,10 @@ import { getActiveUnsoldStock } from "@/lib/supabase/products";
 import { formatZar } from "@/lib/pricing";
 
 export const metadata = {
-  title: "UNSOLD STOCK clearance",
-  description: "Genuine clearance stock from approved OPENMARKET suppliers.",
+  title: "UNSOLD STOCK Supplier Clearance Deals",
+  description:
+    "Discover genuine clearance products and confirmed available stock from approved independent suppliers on the OPENMARKET South African marketplace.",
+  alternates: { canonical: "/unsold-stock" },
 };
 
 export default async function UnsoldStockPage() {

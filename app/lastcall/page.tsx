@@ -4,8 +4,10 @@ import { getActiveLastCallSlots } from "@/lib/supabase/products";
 import { formatZar } from "@/lib/pricing";
 
 export const metadata = {
-  title: "LASTCALL appointments",
-  description: "Short-notice service appointments from participating local businesses.",
+  title: "LASTCALL Local Service Appointments",
+  description:
+    "Find short-notice appointments and available service slots from participating local businesses in Limpopo and South Africa on OPENMARKET.",
+  alternates: { canonical: "/lastcall" },
 };
 
 export default async function LastCallPage() {

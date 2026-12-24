@@ -4,8 +4,10 @@ import SupplierPricingCalculator from "@/components/SupplierPricingCalculator";
 import SupplierApplication from "./SupplierApplication";
 
 export const metadata = {
-  title: "Sell on OPENMARKET",
-  description: "Partner with OPENMARKET as a local South African supplier.",
+  title: "Become an OPENMARKET Supplier in South Africa",
+  description:
+    "Apply to sell products through OPENMARKET. Connect your independent South African business with online shoppers, starting in Limpopo.",
+  alternates: { canonical: "/supplier" },
 };
 
 export default async function SupplierPage() {

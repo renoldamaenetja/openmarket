@@ -4,8 +4,10 @@ import { getActiveProducts } from "@/lib/supabase/products";
 import ProductCatalogClient from "@/components/ProductCatalogClient";
 
 export const metadata = {
-  title: "Shop products",
-  description: "Search and browse approved products from independent South African businesses.",
+  title: "Shop Products from South African Businesses",
+  description:
+    "Browse fashion, beauty, skincare, accessories, electronics and home décor from independent South African suppliers. Discover local products on OPENMARKET.",
+  alternates: { canonical: "/products" },
 };
 
 export default async function ProductsPage({
