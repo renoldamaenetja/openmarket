@@ -11,6 +11,7 @@ import {
 import DeliveryZoneForm from "./DeliveryZoneForm";
 import DeliveryZoneToggle from "./DeliveryZoneToggle";
 import ModerationButton from "./ModerationButton";
+import DeleteRejectedSupplierButton from "./DeleteRejectedSupplierButton";
 import ReturnRequestLogForm from "./ReturnRequestLogForm";
 import ReturnStatusControl from "./ReturnStatusControl";
 
@@ -279,6 +280,12 @@ export default async function AdminPage() {
                     currentStatus={supplier.status}
                     label="Suspend"
                   />
+                  {supplier.status === "rejected" && (
+                    <DeleteRejectedSupplierButton
+                      endpoint={`/api/admin/suppliers/${supplier.id}`}
+                      businessName={supplier.business_name}
+                    />
+                  )}
                 </div>
               </div>
             ))}
