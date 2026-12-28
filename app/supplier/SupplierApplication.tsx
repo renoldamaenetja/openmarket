@@ -12,8 +12,8 @@ export default function SupplierApplication() {
   const [isError, setIsError] = useState(false);
   const [targetNet, setTargetNet] = useState("100");
   const safeNet = Math.max(0, Number(targetNet) || 0);
-  const suggestedPrice = safeNet / 0.875;
-  const commission = suggestedPrice * 0.125;
+  const markup = safeNet * 0.125;
+  const suggestedPrice = safeNet + markup;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,6 +62,7 @@ export default function SupplierApplication() {
   return (
     <form onSubmit={submit} className="soft-card p-6 mt-8 grid gap-4">
       <h2 className="font-black text-xl">Apply to join the student marketplace</h2>
+      <div className="rounded-xl border border-leaf/30 bg-leaf/5 p-4 text-sm leading-6"><b>How OPENMARKET payments work</b><p className="mt-1">OPENMARKET adds a 12.5% markup to your supplier price. You receive your full supplier price for each sold item. Supplier payments are processed weekly, with an itemised sales statement showing products sold, quantities, supplier amounts, OPENMARKET markup and totals.</p></div>
       <p className="text-sm text-stone-600 leading-6">
         Tell us about your business and how customers can contact you.
       </p>
@@ -141,15 +142,15 @@ export default function SupplierApplication() {
         </label>
       </div>
       <div className="rounded-xl border border-stone-200 p-4 grid gap-2">
-        <h3 className="font-bold">12.5% commission price check</h3>
-        <p className="text-xs text-stone-600">Enter the amount you want to receive after a 12.5% commission. The figures are an estimate for planning; final commercial terms require a separate agreement.</p>
-        <label className="text-sm font-semibold">Amount you want to keep (R)
+        <h3 className="font-bold">12.5% OPENMARKET product markup</h3>
+        <p className="text-xs text-stone-600">Enter your supplier price. OPENMARKET adds 12.5% to calculate the customer price. You receive your full supplier price before any separately agreed adjustments.</p>
+        <label className="text-sm font-semibold">Your supplier price (R)
           <input type="number" min="0" step="0.01" value={targetNet} onChange={(event) => setTargetNet(event.target.value)} className="input-field mt-1.5" />
         </label>
         <div className="text-sm grid grid-cols-2 gap-2">
           <span>Suggested listing price</span><b className="text-right">R{suggestedPrice.toFixed(2)}</b>
-          <span>12.5% commission</span><b className="text-right">R{commission.toFixed(2)}</b>
-          <span>Estimated amount left</span><b className="text-right">R{safeNet.toFixed(2)}</b>
+          <span>OPENMARKET markup (12.5%)</span><b className="text-right">R{markup.toFixed(2)}</b>
+          <span>Customer selling price</span><b className="text-right">R{suggestedPrice.toFixed(2)}</b>
         </div>
       </div>
       <div className="rounded-xl border border-stone-200 p-4 grid gap-2">
@@ -171,9 +172,7 @@ export default function SupplierApplication() {
       <label className="flex gap-3 text-sm leading-6">
         <input type="checkbox" required className="mt-1 h-4 w-4 shrink-0" />
         <span>
-          I understand that my application will be reviewed and that participation and any
-          commercial terms will be confirmed in a separate agreement. Suppliers control their
-          products, prices and delivery arrangements.
+          I understand that my application will be reviewed; OPENMARKET adds a 12.5% markup to my supplier price; supplier payments are scheduled weekly; and participation and commercial terms will be confirmed in a separate agreement. Suppliers control their products, base prices and delivery arrangements.
         </span>
       </label>
       <button type="submit" disabled={busy} className="btn-primary">
