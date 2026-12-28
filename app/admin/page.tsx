@@ -27,6 +27,9 @@ interface AdminSupplierRow {
   status: string;
   province: string | null;
   category: string | null;
+  contact_phone?: string | null;
+  whatsapp_number?: string | null;
+  res?: string | null;
   created_at: string;
 }
 
@@ -120,7 +123,7 @@ export default async function AdminPage() {
     db.from("notifications").select("id,title,body,read_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
     db
       .from("suppliers")
-      .select("id,business_name,contact_email,status,province,category,created_at")
+      .select("id,business_name,contact_email,contact_phone,whatsapp_number,status,province,res,category,created_at")
       .order("created_at", { ascending: false })
       .limit(40),
     db
@@ -255,7 +258,7 @@ export default async function AdminPage() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-500 mt-1">
-                  {supplier.contact_email || "No email"} · {supplier.category || "Category not supplied"} · {supplier.province || "Province not supplied"}
+                  {supplier.contact_email || "No email"} · {supplier.contact_phone || "No phone"} · WhatsApp: {supplier.whatsapp_number || "Not supplied"} · {supplier.category || "Category not supplied"} · {supplier.res || "Res not supplied"} · {supplier.province || "Province not supplied"}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-2.5">
                   <ModerationButton
@@ -280,7 +283,7 @@ export default async function AdminPage() {
               </div>
             ))}
             {suppliers.length === 0 && (
-              <p className="text-sm text-stone-500 py-4">No supplier applications found.</p>
+              <p className="text-sm text-stone-500 py-4">{suppliersRes.error ? `Could not load supplier applications: ${suppliersRes.error.message}` : "No supplier applications found."}</p>
             )}
           </div>
         </section>
