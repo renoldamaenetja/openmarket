@@ -34,15 +34,16 @@ export default function SupplierApplication() {
         owner_user_id: user.id,
         business_name: String(form.get("business_name") || "").trim(),
         contact_email: String(form.get("email") || "").trim(),
-        contact_phone: String(form.get("phone") || "").trim() || null,
+        contact_phone: String(form.get("phone") || "").trim(),
+        whatsapp_number: String(form.get("whatsapp_number") || "").trim(),
         province: String(form.get("province") || "Limpopo"),
-        town: String(form.get("town") || "").trim() || null,
+        res: String(form.get("res") || "").trim() || null,
         terms_accepted_at: new Date().toISOString(),
       });
       if (error) throw error;
       formElement.reset();
       setMessage(
-        "Application submitted. Your supplier account remains pending until OPENMARKET reviews it. No payment has been collected. If accepted, OPENMARKET will provide the supplier agreement and onboarding payment instructions."
+        "Application submitted. Your application is pending review. If accepted, OPENMARKET will contact you about the separate participation and commercial agreement. No payment has been collected."
       );
     } catch (err: unknown) {
       setIsError(true);
@@ -55,19 +56,53 @@ export default function SupplierApplication() {
 
   return (
     <form onSubmit={submit} className="soft-card p-6 mt-8 grid gap-4">
-      <h2 className="font-black text-xl">Apply to become a supplier</h2>
+      <h2 className="font-black text-xl">Apply to join the student marketplace</h2>
+      <p className="text-sm text-stone-600 leading-6">
+        Tell us about your business and how customers can contact you.
+      </p>
       <label className="text-sm font-bold">
         Business name
-        <input name="business_name" required maxLength={120} className="input-field mt-1.5" />
+        <input
+          name="business_name"
+          required
+          maxLength={120}
+          autoComplete="organization"
+          className="input-field mt-1.5"
+          placeholder="Enter your business name"
+        />
+      </label>
+      <label className="text-sm font-bold">
+        Business email
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          className="input-field mt-1.5"
+          placeholder="you@business.co.za"
+        />
       </label>
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="text-sm font-bold">
-          Business email
-          <input name="email" type="email" required className="input-field mt-1.5" />
+          Business phone number
+          <input
+            name="phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            className="input-field mt-1.5"
+            placeholder="e.g. 071 123 4567"
+          />
         </label>
         <label className="text-sm font-bold">
-          Business phone
-          <input name="phone" type="tel" className="input-field mt-1.5" />
+          WhatsApp number
+          <input
+            name="whatsapp_number"
+            type="tel"
+            required
+            className="input-field mt-1.5"
+            placeholder="e.g. 071 123 4567"
+          />
         </label>
       </div>
       <div className="grid sm:grid-cols-2 gap-4">
@@ -82,20 +117,25 @@ export default function SupplierApplication() {
           </select>
         </label>
         <label className="text-sm font-bold">
-          Town
-          <input name="town" maxLength={100} className="input-field mt-1.5" />
+          Res
+          <input
+            name="res"
+            maxLength={120}
+            className="input-field mt-1.5"
+            placeholder="e.g. Res 1, Res 2 or off-campus"
+          />
         </label>
       </div>
       <label className="flex gap-3 text-sm leading-6">
         <input type="checkbox" required className="mt-1 h-4 w-4 shrink-0" />
         <span>
-          I understand that my application must be reviewed and that the R250 once-off onboarding fee, pricing,
-          commission, delivery and settlement terms will be set out in a separate supplier agreement before product
-          onboarding begins.
+          I understand that my application will be reviewed and that participation and any
+          commercial terms will be confirmed in a separate agreement. Suppliers control their
+          products, prices and delivery arrangements.
         </span>
       </label>
       <button type="submit" disabled={busy} className="btn-primary">
-        {busy ? "Submitting…" : "Submit supplier application"}
+        {busy ? "Submitting…" : "Apply to join OPENMARKET"}
       </button>
       {message && (
         <p
