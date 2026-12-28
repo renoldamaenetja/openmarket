@@ -133,7 +133,7 @@ export default async function SupplierDashboard() {
         <h2 className="font-black text-xl mt-1">30-day settlement schedule</h2>
         <p className="text-sm text-stone-600 mt-2 leading-6">
           OPENMARKET&apos;s proposed supplier settlement cycle is 30 days under the separate supplier agreement.
-          Statements show completed orders, the agreed 12.5% commission, supplier payouts and authorised
+          Statements will show completed orders, the 12.5% product markup retained by OPENMARKET, the supplier's full base-price amount and authorised
           adjustments. Live payout execution and downloadable statements are not connected yet.
         </p>
         <Link href="/supplier/termination" className="inline-block mt-3 text-leaf font-bold text-sm hover:underline">
