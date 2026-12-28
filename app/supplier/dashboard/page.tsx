@@ -39,6 +39,23 @@ export default async function SupplierDashboard() {
   if (!supplier) redirect("/supplier");
 
   const approved = supplier.status === "approved";
+  const { data: weeklySalesData } = await db
+    .from("supplier_weekly_sales_statement")
+    .select("week_start,week_end,order_number,paid_at,product_title_snapshot,quantity,base_unit_price_cents,supplier_amount_cents,openmarket_markup_cents,customer_product_total_cents")
+    .eq("supplier_id", supplier.id)
+    .order("paid_at", { ascending: false })
+    .limit(200);
+  const weeklySales = weeklySalesData ?? [];
+  const weeklyTotals = weeklySales.reduce((totals, line) => {
+    const key = line.week_start;
+    const current = totals[key] ?? { supplier: 0, markup: 0, customer: 0, units: 0 };
+    current.supplier += Number(line.supplier_amount_cents);
+    current.markup += Number(line.openmarket_markup_cents);
+    current.customer += Number(line.customer_product_total_cents);
+    current.units += Number(line.quantity);
+    totals[key] = current;
+    return totals;
+  }, {} as Record<string, { supplier: number; markup: number; customer: number; units: number }>);
 
   const [
     { data: productsData },
@@ -130,12 +147,35 @@ export default async function SupplierDashboard() {
 
       <section className="soft-card p-5 sm:p-6 mt-6">
         <div className="eyebrow">Supplier settlement</div>
-        <h2 className="font-black text-xl mt-1">30-day settlement schedule</h2>
+        <h2 className="font-black text-xl mt-1">Weekly payments and sales statements</h2>
         <p className="text-sm text-stone-600 mt-2 leading-6">
-          OPENMARKET&apos;s proposed supplier settlement cycle is 30 days under the separate supplier agreement.
-          Statements will show completed orders, the 12.5% product markup retained by OPENMARKET, the supplier's full base-price amount and authorised
-          adjustments. Live payout execution and downloadable statements are not connected yet.
+          Supplier payments are scheduled weekly. Each statement separates your supplier amount from OPENMARKET&apos;s 12.5% markup and lists every paid product sale, quantity, order reference and total. A statement is a sales record; a payment is only marked paid after the transfer is actually completed.
         </p>
+        <div className="mt-4 space-y-4">
+          {Object.entries(weeklyTotals).map(([week, totals]) => (
+            <div key={week} className="rounded-xl border border-stone-200 p-4">
+              <div className="flex justify-between gap-2 flex-wrap">
+                <b>Week starting {new Date(week + "T12:00:00").toLocaleDateString("en-ZA")}</b>
+                <span className="text-xs text-stone-500">{totals.units} units sold</span>
+              </div>
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 text-sm">
+                <div><dt className="text-stone-500 text-xs">Supplier amount</dt><dd className="font-bold">{formatZar(totals.supplier)}</dd></div>
+                <div><dt className="text-stone-500 text-xs">OPENMARKET markup</dt><dd className="font-bold">{formatZar(totals.markup)}</dd></div>
+                <div><dt className="text-stone-500 text-xs">Product sales total</dt><dd className="font-bold">{formatZar(totals.customer)}</dd></div>
+                <div><dt className="text-stone-500 text-xs">Orders</dt><dd className="font-bold">{new Set(weeklySales.filter(line => line.week_start === week).map(line => line.order_number)).size}</dd></div>
+              </dl>
+              <div className="mt-3 border-t border-stone-200 pt-2 space-y-2">
+                {weeklySales.filter(line => line.week_start === week).map((line, index) => (
+                  <div key={line.order_number + "-" + index} className="text-xs flex flex-wrap justify-between gap-2">
+                    <span>{line.product_title_snapshot} × {line.quantity} · Order {line.order_number}</span>
+                    <span className="font-semibold">Supplier {formatZar(line.supplier_amount_cents)} · Markup {formatZar(line.openmarket_markup_cents)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+          {weeklySales.length === 0 && <p className="text-sm text-stone-500">Your paid product sales will appear here as itemised weekly statements.</p>}
+        </div>
         <Link href="/supplier/termination" className="inline-block mt-3 text-leaf font-bold text-sm hover:underline">
           Supplier termination information →
         </Link>
