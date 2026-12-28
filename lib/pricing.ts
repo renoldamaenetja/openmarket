@@ -31,7 +31,7 @@ export function calculateProductPricing(supplierBasePriceCents: number): Pricing
     commissionCents,
     customerProductPriceCents,
     supplierPayoutCents,
-    openmarketGrossEarningsCents: markupCents;
+    openmarketGrossEarningsCents: markupCents,
   };
 }
 
