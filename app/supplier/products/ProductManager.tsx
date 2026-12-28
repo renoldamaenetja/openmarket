@@ -243,8 +243,8 @@ export default function ProductManager({
               <strong>{formatZar(pricing.customerProductPriceCents)}</strong>
             </div>
             <div>
-              <span className="block text-[10px] uppercase font-bold opacity-75">Commission</span>
-              <strong>{formatZar(pricing.commissionCents)}</strong>
+              <span className="block text-[10px] uppercase font-bold opacity-75">OPENMARKET markup (12.5%)</span>
+              <strong>{formatZar(pricing.markupCents)}</strong>
             </div>
             <div>
               <span className="block text-[10px] uppercase font-bold opacity-75">Est. payout</span>
