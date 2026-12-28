@@ -41,21 +41,26 @@ export default async function SupplierDashboard() {
   const approved = supplier.status === "approved";
   const { data: weeklySalesData } = await db
     .from("supplier_weekly_sales_statement")
-    .select("week_start,week_end,order_number,paid_at,product_title_snapshot,quantity,base_unit_price_cents,supplier_amount_cents,openmarket_markup_cents,customer_product_total_cents")
+    .select("week_start,week_end,order_number,paid_at,product_title_snapshot,quantity,base_unit_price_cents,supplier_amount_cents,openmarket_markup_cents,customer_product_total_cents,order_delivery_fee_cents,order_customer_total_cents")
     .eq("supplier_id", supplier.id)
     .order("paid_at", { ascending: false })
     .limit(200);
   const weeklySales = weeklySalesData ?? [];
   const weeklyTotals = weeklySales.reduce((totals, line) => {
     const key = line.week_start;
-    const current = totals[key] ?? { supplier: 0, markup: 0, customer: 0, units: 0 };
+    const current = totals[key] ?? { supplier: 0, markup: 0, customer: 0, units: 0, delivery: 0, orderIds: [] as string[] };
     current.supplier += Number(line.supplier_amount_cents);
     current.markup += Number(line.openmarket_markup_cents);
     current.customer += Number(line.customer_product_total_cents);
     current.units += Number(line.quantity);
+    current.delivery = current.delivery ?? 0;
+    if (!current.orderIds.includes(line.order_id)) {
+      current.delivery += Number(line.order_delivery_fee_cents ?? 0);
+      current.orderIds.push(line.order_id);
+    }
     totals[key] = current;
     return totals;
-  }, {} as Record<string, { supplier: number; markup: number; customer: number; units: number }>);
+  }, {} as Record<string, { supplier: number; markup: number; customer: number; units: number; delivery: number; orderIds: string[] }>);
 
   const [
     { data: productsData },
@@ -149,7 +154,7 @@ export default async function SupplierDashboard() {
         <div className="eyebrow">Supplier settlement</div>
         <h2 className="font-black text-xl mt-1">Weekly payments and sales statements</h2>
         <p className="text-sm text-stone-600 mt-2 leading-6">
-          Supplier payments are scheduled weekly. Each statement separates your supplier amount from OPENMARKET&apos;s 12.5% markup and lists every paid product sale, quantity, order reference and total. A statement is a sales record; a payment is only marked paid after the transfer is actually completed.
+          Supplier payments are scheduled weekly. Each statement separates your supplier amount from OPENMARKET&apos;s 12.5% markup and lists every paid product sale, quantity, order reference and total. Delivery fees are shown separately and are not included in the 12.5% product markup or supplier product amount. A statement is a sales record; a payment is only marked paid after the transfer is actually completed.
         </p>
         <div className="mt-4 space-y-4">
           {Object.entries(weeklyTotals).map(([week, totals]) => (
@@ -162,7 +167,7 @@ export default async function SupplierDashboard() {
                 <div><dt className="text-stone-500 text-xs">Supplier amount</dt><dd className="font-bold">{formatZar(totals.supplier)}</dd></div>
                 <div><dt className="text-stone-500 text-xs">OPENMARKET markup</dt><dd className="font-bold">{formatZar(totals.markup)}</dd></div>
                 <div><dt className="text-stone-500 text-xs">Product sales total</dt><dd className="font-bold">{formatZar(totals.customer)}</dd></div>
-                <div><dt className="text-stone-500 text-xs">Orders</dt><dd className="font-bold">{new Set(weeklySales.filter(line => line.week_start === week).map(line => line.order_number)).size}</dd></div>
+                <div><dt className="text-stone-500 text-xs">Delivery fees (separate)</dt><dd className="font-bold">{formatZar(totals.delivery)}</dd></div>
               </dl>
               <div className="mt-3 border-t border-stone-200 pt-2 space-y-2">
                 {weeklySales.filter(line => line.week_start === week).map((line, index) => (
