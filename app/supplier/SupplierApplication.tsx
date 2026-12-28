@@ -3,13 +3,17 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { SOUTH_AFRICAN_PROVINCES, getErrorMessage } from "@/lib/types";
+import { MARKETPLACE_CATEGORIES, SOUTH_AFRICAN_PROVINCES, getErrorMessage } from "@/lib/types";
 
 export default function SupplierApplication() {
   const [busy, setBusy] = useState(false);
   const submitLock = useRef(false);
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
+  const [targetNet, setTargetNet] = useState("100");
+  const safeNet = Math.max(0, Number(targetNet) || 0);
+  const suggestedPrice = safeNet / 0.875;
+  const commission = suggestedPrice * 0.125;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,6 +40,7 @@ export default function SupplierApplication() {
         contact_email: String(form.get("email") || "").trim(),
         contact_phone: String(form.get("phone") || "").trim(),
         whatsapp_number: String(form.get("whatsapp_number") || "").trim(),
+        category: String(form.get("category") || "").trim(),
         province: String(form.get("province") || "Limpopo"),
         res: String(form.get("res") || "").trim() || null,
         terms_accepted_at: new Date().toISOString(),
@@ -105,6 +110,15 @@ export default function SupplierApplication() {
           />
         </label>
       </div>
+      <label className="text-sm font-bold">
+        What do you sell?
+        <select name="category" required className="input-field mt-1.5">
+          <option value="">Select your main category</option>
+          {MARKETPLACE_CATEGORIES.map((category) => (
+            <option key={category} value={category}>{category}</option>
+          ))}
+        </select>
+      </label>
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="text-sm font-bold">
           Province
@@ -126,6 +140,19 @@ export default function SupplierApplication() {
           />
         </label>
       </div>
+      <div className="rounded-xl border border-stone-200 p-4 grid gap-2">
+        <h3 className="font-bold">12.5% commission price check</h3>
+        <p className="text-xs text-stone-600">Enter the amount you want to receive after a 12.5% commission. The figures are an estimate for planning; final commercial terms require a separate agreement.</p>
+        <label className="text-sm font-semibold">Amount you want to keep (R)
+          <input type="number" min="0" step="0.01" value={targetNet} onChange={(event) => setTargetNet(event.target.value)} className="input-field mt-1.5" />
+        </label>
+        <div className="text-sm grid grid-cols-2 gap-2">
+          <span>Suggested listing price</span><b className="text-right">R{suggestedPrice.toFixed(2)}</b>
+          <span>12.5% commission</span><b className="text-right">R{commission.toFixed(2)}</b>
+          <span>Estimated amount left</span><b className="text-right">R{safeNet.toFixed(2)}</b>
+        </div>
+      </div>
+      <p className="text-xs text-stone-600">After your application is reviewed, OPENMARKET will provide the official channel for sending product photos and full product details, including size, colour, specifications and price.</p>
       <label className="flex gap-3 text-sm leading-6">
         <input type="checkbox" required className="mt-1 h-4 w-4 shrink-0" />
         <span>
