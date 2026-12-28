@@ -46,22 +46,22 @@ export default function SupplierPricingCalculator() {
             <dd className="font-black text-lg mt-1 text-ink">
               {formatZar(breakdown.customerProductPriceCents)}
             </dd>
-            <dd className="text-[11px] text-stone-500">+8.5% markup ({formatZar(breakdown.markupCents)})</dd>
+            <dd className="text-[11px] text-stone-500">+12.5% markup ({formatZar(breakdown.markupCents)})</dd>
           </div>
           <div className="rounded-xl bg-stone-50 border border-stone-200 p-3.5">
             <dt className="text-[11px] font-bold uppercase tracking-wide text-stone-500">Commission</dt>
-            <dd className="font-black text-lg mt-1 text-ink">{formatZar(breakdown.commissionCents)}</dd>
-            <dd className="text-[11px] text-stone-500">12.5% of base price</dd>
+            <dd className="font-black text-lg mt-1 text-ink">R0.00</dd>
+            <dd className="text-[11px] text-stone-500">No commission charged</dd>
           </div>
           <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5">
             <dt className="text-[11px] font-bold uppercase tracking-wide text-emerald-800">Supplier payout</dt>
             <dd className="font-black text-lg mt-1 text-emerald-900">
               {formatZar(breakdown.supplierPayoutCents)}
             </dd>
-            <dd className="text-[11px] text-emerald-800">Before other agreed costs</dd>
+            <dd className="text-[11px] text-emerald-800">Full supplier base price</dd>
           </div>
           <div className="rounded-xl bg-stone-50 border border-stone-200 p-3.5">
-            <dt className="text-[11px] font-bold uppercase tracking-wide text-stone-500">Platform gross</dt>
+            <dt className="text-[11px] font-bold uppercase tracking-wide text-stone-500">OPENMARKET markup</dt>
             <dd className="font-black text-lg mt-1 text-ink">
               {formatZar(breakdown.openmarketGrossEarningsCents)}
             </dd>
