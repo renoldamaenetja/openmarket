@@ -11,10 +11,13 @@ export const metadata = {
 
 export default async function SupplierPage() {
   const db = await createOptionalClient();
-  let hasSupplier = false;\n  let businessesRemaining = 25;
+  let hasSupplier = false;
+  let businessesRemaining = 25;
 
   if (db) {
     try {
+      const { data: remaining } = await db.rpc("openmarket_business_slots_remaining");
+      if (typeof remaining === "number") businessesRemaining = remaining;
       const {
         data: { user },
       } = await db.auth.getUser();
