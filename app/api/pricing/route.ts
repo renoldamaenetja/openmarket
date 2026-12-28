@@ -17,12 +17,12 @@ export async function POST(request: Request) {
   const result = calculateProductPricing(supplierBasePriceCents);
   return NextResponse.json({
     supplierPrice: result.supplierBasePriceCents / 100,
-    markupRate: 0.085,
-    commissionRate: 0.125,
+    markupRate: 0.125,
+    commissionRate: 0,
     customerProductPrice: result.customerProductPriceCents / 100,
     commissionAmount: result.commissionCents / 100,
     supplierPayoutBeforeOtherFees: result.supplierPayoutCents / 100,
     openMarketGrossEarningsBeforeCosts: result.openmarketGrossEarningsCents / 100,
-    note: "Demonstration calculation. Final settlement depends on the signed supplier agreement, provider fees, delivery, refunds and tax.",
+    note: "12.5% product markup is added to the supplier base price. Supplier receives the full base price before any separately agreed adjustments.",
   });
 }
