@@ -59,6 +59,7 @@ interface AdminOrderItemRow {
   base_unit_price_cents: number;
   customer_unit_price_cents: number;
   commission_cents: number;
+  markup_cents: number;
   supplier_payout_cents: number;
   created_at: string;
   suppliers: { business_name: string } | null;
@@ -120,6 +121,7 @@ export default async function AdminPage() {
     auditRes,
     returnsRes,
     zonesRes,
+    weeklySalesRes,
   ] = await Promise.all([
     db.from("notifications").select("id,title,body,read_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
     db
@@ -172,6 +174,7 @@ export default async function AdminPage() {
       .select("id,zone_name,town,province,fee_cents,is_active")
       .order("province", { ascending: true })
       .limit(100),
+    db.from("supplier_weekly_sales_statement").select("supplier_id,supplier_name,week_start,week_end,order_number,product_title_snapshot,quantity,supplier_amount_cents,openmarket_markup_cents,customer_product_total_cents,paid_at").order("paid_at", { ascending: false }).limit(500),
   ]);
 
   const notifications = notificationsRes.data ?? [];
@@ -191,6 +194,14 @@ export default async function AdminPage() {
   const audit = (auditRes.data as AuditLogRow[] | null) ?? [];
   const returnRequests = (returnsRes.data as ReturnRequestRow[] | null) ?? [];
   const deliveryZones = (zonesRes.data as DeliveryZoneRow[] | null) ?? [];
+  const weeklySales = weeklySalesRes.data ?? [];
+  const weeklySalesTotals = weeklySales.reduce((totals, line) => {
+    totals.supplier += Number(line.supplier_amount_cents);
+    totals.markup += Number(line.openmarket_markup_cents);
+    totals.customer += Number(line.customer_product_total_cents);
+    totals.units += Number(line.quantity);
+    return totals;
+  }, { supplier: 0, markup: 0, customer: 0, units: 0 });
 
   const pendingSuppliers = suppliers.filter((s) => s.status === "pending").length;
   const pendingProducts = products.filter((p) => p.status === "pending_review").length;
@@ -488,6 +499,21 @@ export default async function AdminPage() {
         </section>
 
         <section className="soft-card p-5 sm:p-6">
+          <h2 className="font-black text-xl">Weekly supplier sales &amp; payment proof</h2>
+          <p className="text-xs text-stone-500 mt-1">Only paid orders appear here. Supplier funds are separated from OPENMARKET markup.</p>
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-sm">
+            <div><dt className="text-xs text-stone-500">Units sold</dt><dd className="font-black text-lg">{weeklySalesTotals.units}</dd></div>
+            <div><dt className="text-xs text-stone-500">Supplier amounts</dt><dd className="font-black">{formatZar(weeklySalesTotals.supplier)}</dd></div>
+            <div><dt className="text-xs text-stone-500">OPENMARKET markup</dt><dd className="font-black">{formatZar(weeklySalesTotals.markup)}</dd></div>
+            <div><dt className="text-xs text-stone-500">Product sales total</dt><dd className="font-black">{formatZar(weeklySalesTotals.customer)}</dd></div>
+          </dl>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead><tr className="border-b border-stone-200 text-stone-500"><th className="py-2 pr-3">Week</th><th className="py-2 pr-3">Supplier</th><th className="py-2 pr-3">Product</th><th className="py-2 pr-3">Qty</th><th className="py-2 pr-3">Supplier amount</th><th className="py-2 pr-3">12.5% markup</th><th className="py-2">Customer total</th></tr></thead>
+              <tbody>{weeklySales.map((line, index) => <tr key={line.order_number + line.product_title_snapshot + index} className="border-b border-stone-100"><td className="py-2 pr-3 whitespace-nowrap">{line.week_start}</td><td className="py-2 pr-3">{line.supplier_name}</td><td className="py-2 pr-3">{line.product_title_snapshot}</td><td className="py-2 pr-3">{line.quantity}</td><td className="py-2 pr-3 whitespace-nowrap">{formatZar(line.supplier_amount_cents)}</td><td className="py-2 pr-3 whitespace-nowrap">{formatZar(line.openmarket_markup_cents)}</td><td className="py-2 whitespace-nowrap">{formatZar(line.customer_product_total_cents)}</td></tr>)}</tbody>
+            </table>
+          </div>
+          {weeklySales.length === 0 && <p className="text-sm text-stone-500 py-3">No paid product sales have been recorded yet.</p>}
           <h2 className="font-black text-xl">Financial ledger (read-only)</h2>
           <div className="divide-y divide-stone-200 mt-3">
             {ledger.map((entry) => (
