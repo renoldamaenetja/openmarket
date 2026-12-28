@@ -124,9 +124,8 @@ export function marketPrice(supplierPrice: number): number {
   return marketPriceCents(supplierPrice) / 100;
 }
 
-export function commission(supplierPrice: number): number {
-  const baseCents = Math.max(1, Math.round(supplierPrice * 100));
-  return calculateProductPricing(baseCents).commissionCents / 100;
+export function commission(_supplierPrice: number): number {
+  return 0;
 }
 
 export function supplierPayout(supplierPrice: number): number {
