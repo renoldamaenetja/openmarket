@@ -1,6 +1,6 @@
 /** OPENMARKET pricing rules. All calculations use integer cents on trusted code. */
-export const OPENMARKET_MARKUP_BPS = 850;
-export const OPENMARKET_COMMISSION_BPS = 1250;
+export const OPENMARKET_MARKUP_BPS = 1250;
+export const OPENMARKET_COMMISSION_BPS = 0;
 export const OPENMARKET_ONBOARDING_FEE_CENTS = 25_000;
 export const OPENMARKET_SETTLEMENT_DAYS = 30;
 
@@ -22,16 +22,16 @@ export function calculateProductPricing(supplierBasePriceCents: number): Pricing
     throw new Error("Supplier base price must be a positive integer number of cents.");
   }
   const markupCents = roundBps(supplierBasePriceCents, OPENMARKET_MARKUP_BPS);
-  const commissionCents = roundBps(supplierBasePriceCents, OPENMARKET_COMMISSION_BPS);
+  const commissionCents = 0;
   const customerProductPriceCents = supplierBasePriceCents + markupCents;
-  const supplierPayoutCents = supplierBasePriceCents - commissionCents;
+  const supplierPayoutCents = supplierBasePriceCents;
   return {
     supplierBasePriceCents,
     markupCents,
     commissionCents,
     customerProductPriceCents,
     supplierPayoutCents,
-    openmarketGrossEarningsCents: markupCents + commissionCents,
+    openmarketGrossEarningsCents: markupCents;
   };
 }
 
