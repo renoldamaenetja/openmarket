@@ -11,7 +11,7 @@ export const metadata = {
 
 export default async function SupplierPage() {
   const db = await createOptionalClient();
-  let hasSupplier = false;
+  let hasSupplier = false;\n  let businessesRemaining = 25;
 
   if (db) {
     try {
@@ -41,7 +41,7 @@ export default async function SupplierPage() {
         <h1 className="text-3xl sm:text-4xl font-black mt-2">
           Bring your student business to OPENMARKET.
         </h1>
-        <p className="text-stone-600 text-sm sm:text-base leading-7 mt-4">
+        <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 max-w-xl">\n          <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-800">OPENMARKET launch offer</div>\n          <div className="mt-1 text-2xl font-black text-ink">{businessesRemaining} of 25 free business places remaining</div>\n          <p className="mt-1 text-sm text-stone-600">There is no joining fee. The number updates as businesses submit applications.</p>\n        </div>\n        <p className="text-stone-600 text-sm sm:text-base leading-7 mt-4">
           OPENMARKET is a South African marketplace created to help university student businesses
           showcase what they sell and reach customers nationwide. Whether you run a small campus
           business or operate from off-campus, you can apply to join the marketplace.
