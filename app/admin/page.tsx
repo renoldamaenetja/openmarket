@@ -44,7 +44,21 @@ interface AdminOrderRow {
   order_number: string;
   status: string;
   total_cents: number;
+  paid_at: string | null;
   created_at: string;
+}
+interface AdminOrderItemRow {
+  id: string;
+  order_id: string;
+  product_title_snapshot: string;
+  quantity: number;
+  base_unit_price_cents: number;
+  customer_unit_price_cents: number;
+  commission_cents: number;
+  supplier_payout_cents: number;
+  created_at: string;
+  suppliers: { business_name: string } | null;
+  products: { title: string; description: string | null; category: string; sku: string | null } | null;
 }
 
 interface AdminReviewRow {
@@ -95,6 +109,7 @@ export default async function AdminPage() {
     suppliersRes,
     productsRes,
     ordersRes,
+    orderItemsRes,
     reviewsRes,
     ledgerRes,
     eventsRes,
@@ -115,9 +130,14 @@ export default async function AdminPage() {
       .limit(40),
     db
       .from("orders")
-      .select("id,order_number,status,total_cents,created_at")
+      .select("id,order_number,status,total_cents,paid_at,created_at")
       .order("created_at", { ascending: false })
-      .limit(40),
+      .limit(100),
+    db
+      .from("order_items")
+      .select("id,order_id,product_title_snapshot,quantity,base_unit_price_cents,customer_unit_price_cents,commission_cents,supplier_payout_cents,created_at,suppliers(business_name),products(title,description,category,sku)")
+      .order("created_at", { ascending: false })
+      .limit(500),
     db
       .from("reviews")
       .select("id,rating,review_text,status,created_at")
@@ -155,6 +175,12 @@ export default async function AdminPage() {
   const suppliers = (suppliersRes.data as AdminSupplierRow[] | null) ?? [];
   const products = (productsRes.data as AdminProductRow[] | null) ?? [];
   const orders = (ordersRes.data as AdminOrderRow[] | null) ?? [];
+  const orderItems = (orderItemsRes.data as unknown as AdminOrderItemRow[] | null) ?? [];
+  const soldUnits = orderItems.reduce((sum, item) => sum + item.quantity, 0);
+  const paidOrderIds = new Set(orders.filter((order) => Boolean(order.paid_at)).map((order) => order.id));
+  const paidSupplierPayoutCents = orderItems
+    .filter((item) => paidOrderIds.has(item.order_id))
+    .reduce((sum, item) => sum + item.supplier_payout_cents, 0);
   const reviews = (reviewsRes.data as AdminReviewRow[] | null) ?? [];
   const ledger = (ledgerRes.data as LedgerRow[] | null) ?? [];
   const events = (eventsRes.data as WebhookEventRow[] | null) ?? [];
@@ -404,8 +430,40 @@ export default async function AdminPage() {
           </div>
         </section>
 
-        <section className="soft-card p-5 sm:p-6">
-          <h2 className="font-black text-xl">Orders</h2>
+        <section className="soft-card p-5 sm:p-6 lg:col-span-2">
+          <h2 className="font-black text-xl">Orders & supplier sales ledger</h2>
+          <p className="text-xs text-stone-500 mt-1">Each order line is linked to its supplier and product. Payout figures below are calculated from the recorded order item and only counted as payable after a verified paid_at timestamp.</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+            <div className="rounded-lg bg-stone-50 p-3"><p className="text-xs text-stone-500">Recorded orders</p><b className="text-xl">{orders.length}</b></div>
+            <div className="rounded-lg bg-stone-50 p-3"><p className="text-xs text-stone-500">Units sold (recorded lines)</p><b className="text-xl">{soldUnits}</b></div>
+            <div className="rounded-lg bg-stone-50 p-3"><p className="text-xs text-stone-500">Supplier payout on paid orders</p><b className="text-xl">{formatZar(paidSupplierPayoutCents)}</b></div>
+          </div>
+          <h3 className="font-bold mt-5">Products sold by supplier</h3>
+          <div className="divide-y divide-stone-200 mt-2">
+            {orderItems.map((item) => {
+              const order = orders.find((entry) => entry.id === item.order_id);
+              const isPaid = Boolean(order?.paid_at);
+              return (
+                <div className="py-3 text-sm" key={item.id}>
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <b>{item.suppliers?.business_name || "Supplier record unavailable"}</b>
+                    <span className={isPaid ? "text-emerald-700 font-semibold" : "text-amber-700 font-semibold"}>{isPaid ? "Payment timestamp recorded" : "Not confirmed paid"}</span>
+                  </div>
+                  <p className="mt-1">{item.products?.title || item.product_title_snapshot} · Order {order?.order_number || item.order_id}</p>
+                  <p className="text-xs text-stone-500 mt-1">{item.products?.category || "Category unavailable"} · Qty {item.quantity} · {item.products?.sku ? "SKU " + item.products.sku + " · " : ""}{item.products?.description || "No further product description recorded."}</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 text-xs">
+                    <span>Customer unit price: <b>{formatZar(item.customer_unit_price_cents)}</b></span>
+                    <span>Base unit price: <b>{formatZar(item.base_unit_price_cents)}</b></span>
+                    <span>Commission/unit: <b>{formatZar(item.commission_cents)}</b></span>
+                    <span>{isPaid ? "Supplier payout/unit" : "Estimated payout/unit"}: <b>{formatZar(item.supplier_payout_cents)}</b></span>
+                  </div>
+                  <p className="text-xs text-stone-500 mt-1">Line supplier payout: {formatZar(item.supplier_payout_cents * item.quantity)} · Recorded {new Date(item.created_at).toLocaleString("en-ZA")}</p>
+                </div>
+              );
+            })}
+            {orderItems.length === 0 && <p className="text-sm text-stone-500 py-4">No order items recorded yet.</p>}
+          </div>
+          <h3 className="font-bold mt-5">Order totals</h3>
           <div className="divide-y divide-stone-200 mt-3">
             {orders.map((order) => (
               <div className="py-2.5 flex flex-wrap justify-between gap-2 text-sm" key={order.id}>
