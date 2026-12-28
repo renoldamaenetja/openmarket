@@ -6,7 +6,17 @@ OPENMARKET is a Next.js marketplace project, starting with supplier recruitment 
 
 > **Project status:** Development build. This repository is an implementation foundation, not a fully operational marketplace. Demo catalogue content may be shown when no approved live products are available. Live checkout, payment collection, supplier payouts and courier booking are not enabled.
 
+ docs/readme-refresh
 ---
+=======
+- OPENMARKET is a nationwide South African marketplace with a focus on university student businesses.
+- Suppliers control their own product listings, product prices, stock and delivery arrangements.
+- No joining, monthly or listing fee is planned.
+- Participation and any commercial terms remain subject to a separate agreement.
+- Never invent stock, prices, delivery coverage, sales, partner status or commitments.
+- Never fake scarcity, stock counts, previous prices, discounts or countdowns.
+- Only approved non-food durable products. Skincare/cosmetics need authenticity, sealed packaging, ingredient and expiry checks.
+main
 
 ## Contents
 

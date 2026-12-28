@@ -12,6 +12,7 @@ import {
 import { categories, products } from "@/lib/demo-data";
 import { getActiveProducts } from "@/lib/supabase/products";
 import ProductCard from "@/components/ProductCard";
+import { createOptionalClient } from "@/lib/supabase/server";
 
 const categoryImages: Record<string, string> = {
   "Beauty & skincare": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700&q=80",
@@ -52,6 +53,12 @@ const HOW_IT_WORKS: HowItWorksStep[] = [
 export default async function HomePage() {
   const liveProducts = await getActiveProducts();
   const featuredProducts = liveProducts.length > 0 ? liveProducts : products;
+  const db = await createOptionalClient();
+  let businessesRemaining = 25;
+  if (db) {
+    const { data } = await db.rpc("openmarket_business_slots_remaining");
+    if (typeof data === "number") businessesRemaining = data;
+  }
 
   return (
     <main>
@@ -74,7 +81,7 @@ export default async function HomePage() {
                 Become a supplier
               </Link>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-stone-600">
+            <div className="mt-6 rounded-2xl border border-emerald-200 bg-white/85 p-4 max-w-md">\n              <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-leaf">OPENMARKET launch offer</div>\n              <div className="mt-1 text-2xl font-black">{businessesRemaining} of 25 free business places remaining</div>\n              <p className="mt-1 text-xs text-stone-600">Join OPENMARKET at no joining fee. The counter updates as business applications are submitted.</p>\n            </div>\n            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-stone-600">
               <span className="inline-flex gap-1.5 items-center">
                 <ShieldCheck size={15} className="text-leaf" /> Protected checkout architecture
               </span>
