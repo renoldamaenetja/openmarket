@@ -26,6 +26,7 @@ interface AdminSupplierRow {
   contact_email: string | null;
   status: string;
   province: string | null;
+  category: string | null;
   created_at: string;
 }
 
@@ -90,6 +91,7 @@ export default async function AdminPage() {
   if (roleError || !staff) redirect("/");
 
   const [
+    notificationsRes,
     suppliersRes,
     productsRes,
     ordersRes,
@@ -100,9 +102,10 @@ export default async function AdminPage() {
     returnsRes,
     zonesRes,
   ] = await Promise.all([
+    db.from("notifications").select("id,title,body,read_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
     db
       .from("suppliers")
-      .select("id,business_name,contact_email,status,province,created_at")
+      .select("id,business_name,contact_email,status,province,category,created_at")
       .order("created_at", { ascending: false })
       .limit(40),
     db
@@ -147,6 +150,8 @@ export default async function AdminPage() {
       .limit(100),
   ]);
 
+  const notifications = notificationsRes.data ?? [];
+  const unreadNotifications = notifications.filter((item) => !item.read_at).length;
   const suppliers = (suppliersRes.data as AdminSupplierRow[] | null) ?? [];
   const products = (productsRes.data as AdminProductRow[] | null) ?? [];
   const orders = (ordersRes.data as AdminOrderRow[] | null) ?? [];
@@ -180,6 +185,23 @@ export default async function AdminPage() {
         </Link>
       </div>
 
+      <section className="soft-card p-5 mt-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-black text-xl">Activity notifications</h2>
+          <span className="badge">{unreadNotifications} unread</span>
+        </div>
+        <p className="text-xs text-stone-500 mt-1">New supplier applications, customer requests and order records are saved here automatically.</p>
+        <div className="divide-y divide-stone-200 mt-3">
+          {notifications.map((item) => (
+            <div className="py-3" key={item.id}>
+              <div className="flex flex-wrap justify-between gap-2"><b className="text-sm">{item.title}</b><span className="text-xs text-stone-500">{new Date(item.created_at).toLocaleString("en-ZA")}</span></div>
+              <p className="text-sm text-stone-600 mt-1">{item.body}</p>
+            </div>
+          ))}
+          {notifications.length === 0 && <p className="text-sm text-stone-500 py-3">No new activity notifications.</p>}
+        </div>
+      </section>
+
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-7">
         {[
           { label: "Pending suppliers", value: pendingSuppliers },
@@ -207,7 +229,7 @@ export default async function AdminPage() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-500 mt-1">
-                  {supplier.contact_email || "No email"} · {supplier.province || "Province not supplied"}
+                  {supplier.contact_email || "No email"} · {supplier.category || "Category not supplied"} · {supplier.province || "Province not supplied"}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-2.5">
                   <ModerationButton
