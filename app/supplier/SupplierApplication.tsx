@@ -152,7 +152,22 @@ export default function SupplierApplication() {
           <span>Estimated amount left</span><b className="text-right">R{safeNet.toFixed(2)}</b>
         </div>
       </div>
-      <p className="text-xs text-stone-600">After your application is reviewed, OPENMARKET will provide the official channel for sending product photos and full product details, including size, colour, specifications and price.</p>
+      <div className="rounded-xl border border-stone-200 p-4 grid gap-2">
+        <h3 className="font-bold">Send your product details to OPENMARKET</h3>
+        <p className="text-sm text-stone-600 leading-6">
+          After applying, send your product photos and details to our official WhatsApp number.
+          Include the product name, category, size or dimensions, colour, specifications and your selling price.
+        </p>
+        <a
+          href="https://wa.me/27638564637?text=Hello%20OPENMARKET%2C%20I%20have%20submitted%20my%20supplier%20application.%20I%20would%20like%20to%20send%20my%20product%20details.%0A%0ABusiness%20name%3A%0AProduct%20name%3A%0ACategory%3A%0ASize%20%2F%20dimensions%3A%0AColour%3A%0ASpecifications%3A%0ASelling%20price%3A%0AStock%20available%3A"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary text-center"
+        >
+          Send product details on WhatsApp: 063 856 4637
+        </a>
+        <p className="text-xs text-stone-500">Please attach clear product photos in the WhatsApp chat. The link opens WhatsApp; it does not submit products automatically.</p>
+      </div>
       <label className="flex gap-3 text-sm leading-6">
         <input type="checkbox" required className="mt-1 h-4 w-4 shrink-0" />
         <span>
