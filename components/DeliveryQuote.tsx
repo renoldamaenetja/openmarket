@@ -20,10 +20,10 @@ export default function DeliveryQuote({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function check(event: FormEvent<HTMLFormElement>) {
+  async function confirmDelivery(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!deliveryAddress.trim()) {
-      setError("Enter the exact place or address where you want your order delivered.");
+      setError("Enter the exact place where you want your order delivered.");
       return;
     }
     if (deliveryType === "off-campus" && (!town.trim() || !province)) {
@@ -39,7 +39,7 @@ export default function DeliveryQuote({
         available: true,
         feeCents: 0,
         zoneName: "On-campus — FREE",
-        note: "Free delivery applies to on-campus addresses. Please provide your residence name and exact room, block or meeting-point details.",
+        note: "Free delivery applies to on-campus addresses.",
       };
       setQuote(freeQuote);
       onQuote?.(freeQuote);
@@ -56,33 +56,33 @@ export default function DeliveryQuote({
         | (DeliveryQuoteResult & { error?: string })
         | null;
       if (!response.ok || !data) {
-        throw new Error(data?.error || "We could not check delivery for this area.");
+        throw new Error(data?.error || "We could not confirm delivery for this location.");
       }
       setQuote(data);
       onQuote?.(data);
     } catch (err: unknown) {
-      setError(getErrorMessage(err, "We could not check delivery for this area."));
+      setError(getErrorMessage(err, "We could not confirm delivery for this location."));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section className="soft-card p-5 sm:p-6" aria-labelledby="delivery-check-title">
+    <section className="soft-card p-5 sm:p-6" aria-labelledby="delivery-details-title">
       <div className="flex items-center gap-2.5">
         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef4f1] text-leaf">
           <Truck size={18} aria-hidden="true" />
         </span>
-        <h2 id="delivery-check-title" className="font-black text-lg sm:text-xl">
-          Choose your delivery location
+        <h2 id="delivery-details-title" className="font-black text-lg sm:text-xl">
+          Delivery details
         </h2>
       </div>
       <p className="text-sm text-stone-600 mt-2">
-        Staying on campus? Delivery is FREE. If you are off campus, enter your location so we can check the delivery fee.
+        Enter where you want your order delivered during checkout. Delivery on campus is FREE. If you want delivery somewhere else, enter that address below.
       </p>
-      <form onSubmit={check} className="grid sm:grid-cols-2 gap-3 mt-4">
+      <form onSubmit={confirmDelivery} className="grid sm:grid-cols-2 gap-3 mt-4">
         <fieldset className="sm:col-span-2">
-          <legend className="text-sm font-bold mb-2">Where should we deliver?</legend>
+          <legend className="text-sm font-bold mb-2">Choose your delivery option</legend>
           <div className="grid sm:grid-cols-2 gap-2">
             <label className="flex items-start gap-2 rounded-xl border border-stone-200 p-3 text-sm">
               <input
@@ -97,7 +97,7 @@ export default function DeliveryQuote({
                 }}
                 className="mt-1"
               />
-              <span><strong>On-campus — FREE</strong><span className="block text-xs text-stone-500 mt-1">University campus delivery</span></span>
+              <span><strong>On-campus — FREE</strong><span className="block text-xs text-stone-500 mt-1">University campus or student residence</span></span>
             </label>
             <label className="flex items-start gap-2 rounded-xl border border-stone-200 p-3 text-sm">
               <input
@@ -112,7 +112,7 @@ export default function DeliveryQuote({
                 }}
                 className="mt-1"
               />
-              <span><strong>Off-campus delivery</strong><span className="block text-xs text-stone-500 mt-1">Residence or another address</span></span>
+              <span><strong>Another location</strong><span className="block text-xs text-stone-500 mt-1">A different residence, street address or meeting point</span></span>
             </label>
           </div>
         </fieldset>
@@ -123,29 +123,29 @@ export default function DeliveryQuote({
             onChange={(e) => setResidenceName(e.target.value)}
             maxLength={120}
             className="input-field mt-1"
-            placeholder="Enter your residence name"
+            placeholder="Enter the name of your residence"
           />
         </label>
         <label className="text-sm font-bold">
-          Exact delivery place / address
+          Exact delivery address / place
           <input
             required
             value={deliveryAddress}
             onChange={(e) => setDeliveryAddress(e.target.value)}
             maxLength={250}
             className="input-field mt-1"
-            placeholder="Building, street, room or meeting point"
+            placeholder="Residence, building, street or meeting point"
           />
         </label>
         <label className="sm:col-span-2 text-sm font-bold">
-          Location specifications / directions (optional)
+          Location specifications / directions
           <textarea
             value={directions}
             onChange={(e) => setDirections(e.target.value)}
             maxLength={500}
             rows={2}
             className="input-field mt-1"
-            placeholder="e.g. Block B, Room 12, near the main gate; or tell the driver where to meet you."
+            placeholder="e.g. Block B, Room 12, near the main gate, or tell the driver where to meet you."
           />
         </label>
         {deliveryType === "off-campus" && (
@@ -178,7 +178,7 @@ export default function DeliveryQuote({
           </>
         )}
         <button type="submit" disabled={busy} className="sm:col-span-2 btn-primary">
-          {busy ? "Checking…" : deliveryType === "on-campus" ? "Confirm free campus delivery" : "Check off-campus delivery"}
+          {busy ? "Confirming…" : "Confirm delivery details"}
         </button>
       </form>
       {error && <p role="alert" className="text-sm text-red-700 mt-3">{error}</p>}
