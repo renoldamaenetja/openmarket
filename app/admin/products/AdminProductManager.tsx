@@ -425,15 +425,15 @@ export default function AdminProductManager({
               <strong>{formatZar(pricing.customerProductPriceCents)}</strong>
             </div>
             <div>
-              <span className="block text-[10px] uppercase font-bold opacity-75">Commission (12.5%)</span>
-              <strong>{formatZar(pricing.commissionCents)}</strong>
+              <span className="block text-[10px] uppercase font-bold opacity-75">Markup (12.5%)</span>
+              <strong>{formatZar(pricing.markupCents)}</strong>
             </div>
             <div>
               <span className="block text-[10px] uppercase font-bold opacity-75">Supplier payout</span>
               <strong>{formatZar(pricing.supplierPayoutCents)}</strong>
             </div>
             <div>
-              <span className="block text-[10px] uppercase font-bold opacity-75">Platform gross</span>
+              <span className="block text-[10px] uppercase font-bold opacity-75">OPENMARKET markup</span>
               <strong>{formatZar(pricing.openmarketGrossEarningsCents)}</strong>
             </div>
           </div>
