@@ -6,10 +6,11 @@ test("pricing API calculates exact OPENMARKET rules and rejects invalid inputs",
   });
   expect(valid.status()).toBe(200);
   const body = await valid.json();
-  expect(body.customerProductPrice).toBe(217);
-  expect(body.commissionAmount).toBe(25);
-  expect(body.supplierPayoutBeforeOtherFees).toBe(175);
-  expect(body.openMarketGrossEarningsBeforeCosts).toBe(42);
+  expect(body.customerProductPrice).toBe(225);
+  expect(body.commissionAmount).toBe(0);
+  expect(body.markupRate).toBe(0.125);
+  expect(body.supplierPayoutBeforeOtherFees).toBe(200);
+  expect(body.openMarketGrossEarningsBeforeCosts).toBe(25);
 
   const subCent = await request.post("/api/pricing", {
     data: { supplierPrice: 0.001 },
