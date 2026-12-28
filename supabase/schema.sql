@@ -8,7 +8,9 @@ create table if not exists public.supplier_profiles (
   business_name text not null,
   contact_email text not null,
   phone text,
+  whatsapp_number text,
   province text,
+  res text,
   verification_status text not null default 'pending' check (verification_status in ('pending','approved','rejected','suspended')),
   created_at timestamptz not null default now()
 );
