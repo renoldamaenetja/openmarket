@@ -6,14 +6,11 @@ It is not a live store. Demo products, images, pricing examples and disabled act
 
 ## Business rules to preserve
 
-- Suppliers: R250 once-off onboarding fee for all products agreed during onboarding; no monthly membership fee is planned.
-- Supplier enters a base price.
-- Customer product price = supplier base price × 1.085.
-- Commission = supplier base price × 0.125 on qualifying completed orders.
-- Supplier payout before other costs = supplier base price − commission.
-- For R200 base price: customer product price R217.00; commission R25.00; supplier payout R175.00; OPENMARKET gross earnings R42.00.
-- Both deductions must be clearly disclosed and accepted in a written supplier agreement.
-- Provider fees, delivery, refunds, taxes and other costs are not included in this example.
+- OPENMARKET is a nationwide South African marketplace with a focus on university student businesses.
+- Suppliers control their own product listings, product prices, stock and delivery arrangements.
+- No joining, monthly or listing fee is planned.
+- Participation and any commercial terms remain subject to a separate agreement.
+- Never invent stock, prices, delivery coverage, sales, partner status or commitments.
 - Never fake scarcity, stock counts, previous prices, discounts or countdowns.
 - Only approved non-food durable products. Skincare/cosmetics need authenticity, sealed packaging, ingredient and expiry checks.
 
