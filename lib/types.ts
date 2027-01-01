@@ -19,6 +19,7 @@ export const MARKETPLACE_CATEGORIES = [
   "Clothing – Graduation",
   "Clothing – Women",
   "Clothing – Men",
+  "Clothing – Footwear",
   "Artificial flowers",
   "Fashion & footwear",
   "Bags & accessories",
