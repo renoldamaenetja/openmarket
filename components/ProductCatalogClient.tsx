@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { marketPriceCents, type Product } from "@/lib/demo-data";
+import { MARKETPLACE_CLOTHING_CATEGORIES } from "@/lib/types";
 import ProductCard from "@/components/ProductCard";
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
@@ -122,8 +123,8 @@ export default function ProductCatalogClient({
         </button>
       </div>
 
-      <div className="py-5 space-y-3" role="group" aria-label="Filter by department">
-        <div className="flex gap-2 overflow-x-auto">
+      <div className="py-5 space-y-4" role="group" aria-label="Filter by department">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setSelectedCategory("")}
@@ -135,7 +136,9 @@ export default function ProductCatalogClient({
           >
             All departments
           </button>
-          {categories.filter((category) => !category.startsWith("Clothing – ")).map((category) => (
+          {categories.filter((category) =>
+            !category.startsWith("Clothing – ") && category !== "Fashion & footwear" && category !== "Footwear"
+          ).map((category) => (
             <button
               key={category}
               type="button"
@@ -150,23 +153,25 @@ export default function ProductCatalogClient({
             </button>
           ))}
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-3">
-          <div className="mb-2 flex items-center gap-2">
-            <span className="text-sm font-black text-ink">Clothing</span>
-            <span className="text-[11px] text-stone-500">Shop by style or collection</span>
+
+        <section className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
+          <div className="mb-3">
+            <h2 className="text-base font-black text-ink">Clothing</h2>
+            <p className="text-xs text-stone-500 mt-0.5">Choose the clothing department for your product.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {categories.filter((category) => category.startsWith("Clothing – ")).map((category) => {
+            {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => {
               const label = category.replace("Clothing – ", "");
               return (
                 <button
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+                  aria-pressed={selectedCategory === category}
+                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[40px] ${
                     selectedCategory === category
                       ? "border-ink bg-ink text-white"
-                      : "border-stone-300 bg-white text-ink hover:bg-white"
+                      : "border-stone-300 bg-white text-ink hover:bg-stone-100"
                   }`}
                 >
                   {label}
@@ -174,7 +179,26 @@ export default function ProductCatalogClient({
               );
             })}
           </div>
-        </div>
+        </section>
+
+        <section className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
+          <div className="mb-3">
+            <h2 className="text-base font-black text-ink">Footwear</h2>
+            <p className="text-xs text-stone-500 mt-0.5">Shoes and other footwear products.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("Footwear")}
+            aria-pressed={selectedCategory === "Footwear"}
+            className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[40px] ${
+              selectedCategory === "Footwear"
+                ? "border-ink bg-ink text-white"
+                : "border-stone-300 bg-white text-ink hover:bg-stone-100"
+            }`}
+          >
+            Shop Footwear
+          </button>
+        </section>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs text-stone-600">
