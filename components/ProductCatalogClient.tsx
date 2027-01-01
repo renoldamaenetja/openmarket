@@ -137,7 +137,7 @@ export default function ProductCatalogClient({
             All departments
           </button>
           {categories.filter((category) =>
-            !category.startsWith("Clothing – ") && category !== "Fashion & footwear" && category !== "Footwear"
+            !category.startsWith("Clothing and Footwear – ") && category !== "Fashion & footwear"
           ).map((category) => (
             <button
               key={category}
@@ -156,12 +156,12 @@ export default function ProductCatalogClient({
 
         <section className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
           <div className="mb-3">
-            <h2 className="text-base font-black text-ink">Clothing</h2>
-            <p className="text-xs text-stone-500 mt-0.5">Choose the clothing department for your product.</p>
+            <h2 className="text-base font-black text-ink">Clothing and Footwear</h2>
+            <p className="text-xs text-stone-500 mt-0.5">Choose a subcategory.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => {
-              const label = category.replace("Clothing – ", "");
+              const label = category.replace("Clothing and Footwear – ", "");
               return (
                 <button
                   key={category}
@@ -181,24 +181,7 @@ export default function ProductCatalogClient({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-          <div className="mb-3">
-            <h2 className="text-base font-black text-ink">Footwear</h2>
-            <p className="text-xs text-stone-500 mt-0.5">Shoes and other footwear products.</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("Footwear")}
-            aria-pressed={selectedCategory === "Footwear"}
-            className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[40px] ${
-              selectedCategory === "Footwear"
-                ? "border-ink bg-ink text-white"
-                : "border-stone-300 bg-white text-ink hover:bg-stone-100"
-            }`}
-          >
-            Shop Footwear
-          </button>
-        </section>
+
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs text-stone-600">
