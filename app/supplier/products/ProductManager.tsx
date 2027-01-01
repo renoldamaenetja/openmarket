@@ -5,7 +5,7 @@ import { Archive, Pencil, X } from "lucide-react";
 import { calculateProductPricing, formatZar } from "@/lib/pricing";
 import {
   MARKETPLACE_CATEGORIES,
-  MARKETPLACE_CLOTHING_CATEGORIES,
+  MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES,
   formatStatusLabel,
   getErrorMessage,
   statusBadgeClass,
@@ -200,15 +200,15 @@ export default function ProductManager({
             defaultValue={editing?.category || MARKETPLACE_CATEGORIES[0]}
             className="input-field mt-1"
           >
-            <optgroup label="Clothing">
-              {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => (
+            <optgroup label="Clothing and Footwear">
+              {MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES.map((category) => (
                 <option key={category} value={category}>
-                  {category.replace("Clothing – ", "")}
+                  {category.replace("Clothing and Footwear – ", "")}
                 </option>
               ))}
             </optgroup>
             {MARKETPLACE_CATEGORIES.filter(
-              (category) => !MARKETPLACE_CLOTHING_CATEGORIES.includes(category as (typeof MARKETPLACE_CLOTHING_CATEGORIES)[number])
+              (category) => !MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES.includes(category as (typeof MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES)[number])
             ).map((category) => (
               <option key={category} value={category}>
                 {category}
