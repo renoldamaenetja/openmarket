@@ -25,7 +25,6 @@ export const MARKETPLACE_CATEGORIES = [
   ...MARKETPLACE_CLOTHING_CATEGORIES,
   "Footwear",
   "Artificial flowers",
-  "Fashion & footwear",
   "Bags & accessories",
   "Perfumes",
   "Home décor",
