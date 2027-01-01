@@ -122,32 +122,59 @@ export default function ProductCatalogClient({
         </button>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto py-5" role="group" aria-label="Filter by department">
-        <button
-          type="button"
-          onClick={() => setSelectedCategory("")}
-          className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
-            !selectedCategory
-              ? "border-ink bg-ink text-white"
-              : "border-stone-300 bg-white text-ink hover:bg-stone-50"
-          }`}
-        >
-          All departments
-        </button>
-        {categories.map((category) => (
+      <div className="py-5 space-y-3" role="group" aria-label="Filter by department">
+        <div className="flex gap-2 overflow-x-auto">
           <button
-            key={category}
             type="button"
-            onClick={() => setSelectedCategory(category)}
+            onClick={() => setSelectedCategory("")}
             className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
-              selectedCategory === category
+              !selectedCategory
                 ? "border-ink bg-ink text-white"
                 : "border-stone-300 bg-white text-ink hover:bg-stone-50"
             }`}
           >
-            {category}
+            All departments
           </button>
-        ))}
+          {categories.filter((category) => !category.startsWith("Clothing – ")).map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+                selectedCategory === category
+                  ? "border-ink bg-ink text-white"
+                  : "border-stone-300 bg-white text-ink hover:bg-stone-50"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+        <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-3">
+          <div className="mb-2 flex items-center gap-2">
+            <span className="text-sm font-black text-ink">Clothing</span>
+            <span className="text-[11px] text-stone-500">Shop by style or collection</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {categories.filter((category) => category.startsWith("Clothing – ")).map((category) => {
+              const label = category.replace("Clothing – ", "");
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+                    selectedCategory === category
+                      ? "border-ink bg-ink text-white"
+                      : "border-stone-300 bg-white text-ink hover:bg-white"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs text-stone-600">
