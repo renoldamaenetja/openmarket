@@ -55,14 +55,9 @@ export default async function HomePage() {
   const liveProducts = await getActiveProducts();
   const featuredProducts = liveProducts.length > 0 ? liveProducts : products;
   const departmentCategories = [
-    "Beauty & skincare",
-    "Clothing and Footwear",
     "Clothing and Footwear – Sneakers",
     "Electronics",
-    ...categories.filter((category) =>
-      !category.startsWith("Clothing and Footwear – ") &&
-      !["Beauty & skincare", "Electronics"].includes(category)
-    ),
+    "Clothing and Footwear – Graduation regalia",
   ];
   const departmentImage = (category: string) => {
     const matchingProduct = featuredProducts.find((product) =>
@@ -160,7 +155,7 @@ export default async function HomePage() {
             All departments <ArrowRight size={15} />
           </Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
           {departmentCategories.slice(0, 8).map((category) => (
             <Link
               key={category}
@@ -174,7 +169,7 @@ export default async function HomePage() {
                 }}
               />
               <div className="p-3 font-bold text-xs sm:text-sm flex justify-between items-center gap-2">
-                <span className="truncate">{category === "Clothing and Footwear – Sneakers" ? "Sneakers" : category}</span>
+                <span className="truncate">{category === "Clothing and Footwear – Sneakers" ? "Sneaker Hub" : category === "Clothing and Footwear – Graduation regalia" ? "Graduation Regalia" : category}</span>
                 <ArrowRight size={14} className="text-leaf shrink-0" />
               </div>
             </Link>
