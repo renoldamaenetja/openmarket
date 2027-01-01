@@ -6,8 +6,6 @@ const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1490481651871-ab68de25
 
 interface ProductRow {
   id: string;
-  supplier_id: string;
-  supplier: { business_name: string } | { business_name: string }[] | null;
   title: string;
   description: string | null;
   category: string;
@@ -21,8 +19,7 @@ function mapProductRow(row: ProductRow): Product {
     id: row.id,
     title: row.title,
     category: row.category,
-    supplier: Array.isArray(row.supplier) ? row.supplier[0]?.business_name || "Marketplace supplier" : row.supplier?.business_name || "Marketplace supplier",
-    supplierId: row.supplier_id,
+    supplier: "Marketplace supplier",
     supplierPrice: Number(row.base_price_cents) / 100,
     image: row.image_urls?.[0] || FALLBACK_IMAGE,
     images: Array.isArray(row.image_urls) && row.image_urls.length > 0 ? row.image_urls : [FALLBACK_IMAGE],
@@ -56,7 +53,7 @@ export async function getActiveProducts(): Promise<Product[]> {
 
     const { data, error } = await supabase
       .from("products")
-      .select("id,supplier_id,supplier:suppliers(business_name),title,description,category,base_price_cents,stock_quantity,image_urls")
+      .select("id,title,description,category,base_price_cents,stock_quantity,image_urls")
       .eq("status", "active")
       .gt("stock_quantity", 0)
       .order("created_at", { ascending: false })
