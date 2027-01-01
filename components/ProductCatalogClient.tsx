@@ -75,7 +75,7 @@ export default function ProductCatalogClient({
 
       <div id="search" className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto_auto] items-center">
         <label className="relative block">
-          <span className="sr-only">Search products</span>
+          <span className="mb-2 block text-sm font-extrabold text-ink">Search OPENMARKET</span>
           <Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
           <input
             type="search"
@@ -166,25 +166,32 @@ export default function ProductCatalogClient({
           >
             Clothing and Footwear
           </button>
-          {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => {
-            const label = category.replace("Clothing and Footwear – ", "");
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                aria-pressed={selectedCategory === category}
-                className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
-                  selectedCategory === category
-                    ? "border-ink bg-ink text-white"
-                    : "border-stone-300 bg-white text-ink hover:bg-stone-50"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
         </div>
+        {(selectedCategory === "Clothing and Footwear" || selectedCategory.startsWith("Clothing and Footwear – ")) && (
+          <div className="mt-3 rounded-2xl border border-stone-200 bg-white p-3" aria-label="Clothing and Footwear subcategories">
+            <div className="mb-2 text-xs font-extrabold uppercase tracking-wide text-stone-500">Clothing and Footwear</div>
+            <div className="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 scrollbar-thin">
+              {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => {
+                const label = category.replace("Clothing and Footwear – ", "");
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedCategory(category)}
+                    aria-pressed={selectedCategory === category}
+                    className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+                      selectedCategory === category
+                        ? "border-ink bg-ink text-white"
+                        : "border-stone-300 bg-white text-ink hover:bg-stone-50"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs text-stone-600">
