@@ -14,11 +14,10 @@ import { getActiveProducts } from "@/lib/supabase/products";
 import ProductCard from "@/components/ProductCard";
 import { createOptionalClient } from "@/lib/supabase/server";
 
-const categoryFallbackImages: Record<string, string> = {
+const categoryImages: Record<string, string> = {
   "Beauty & skincare": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700&q=80",
-  "Clothing and Footwear": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80",
-  "Clothing and Footwear – Sneakers": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&q=80",
   "Artificial flowers": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700&q=80",
+  "Fashion & footwear": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80",
   "Bags & accessories": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&q=80",
   Perfumes: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700&q=80",
   "Home décor": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80",
@@ -53,27 +52,7 @@ const HOW_IT_WORKS: HowItWorksStep[] = [
 
 export default async function HomePage() {
   const liveProducts = await getActiveProducts();
-  const availableProducts = liveProducts.length > 0 ? liveProducts : products;
-  // Show no more than one product from each supplier in the homepage showcase.
-  const featuredProducts = availableProducts.filter((product, index, all) => {
-    const supplierKey = product.supplierId || product.supplier.trim().toLowerCase();
-    return all.findIndex((candidate) =>
-      (candidate.supplierId || candidate.supplier.trim().toLowerCase()) === supplierKey
-    ) === index;
-  });
-  const departmentCategories = [
-    "Clothing and Footwear – Sneakers",
-    "Electronics",
-    "Clothing and Footwear – Graduation regalia",
-  ];
-  const departmentImage = (category: string) => {
-    const matchingProduct = featuredProducts.find((product) =>
-      category === "Clothing and Footwear"
-        ? product.category.startsWith("Clothing and Footwear – ")
-        : product.category === category
-    );
-    return matchingProduct?.image || categoryFallbackImages[category] || categoryFallbackImages["Home décor"];
-  };
+  const featuredProducts = liveProducts.length > 0 ? liveProducts : products;
   const db = await createOptionalClient();
   let businessesRemaining = 25;
   if (db) {
@@ -162,8 +141,8 @@ export default async function HomePage() {
             All departments <ArrowRight size={15} />
           </Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {departmentCategories.slice(0, 8).map((category) => (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {categories.slice(0, 8).map((category) => (
             <Link
               key={category}
               href={`/products?category=${encodeURIComponent(category)}`}
@@ -172,18 +151,18 @@ export default async function HomePage() {
               <div
                 className="h-28 sm:h-36 image-cover group-hover:scale-[1.03] transition-transform duration-300"
                 style={{
-                  backgroundImage: `url('${departmentImage(category)}')`,
+                  backgroundImage: `url('${categoryImages[category] || categoryImages["Home décor"]}')`,
                 }}
               />
               <div className="p-3 font-bold text-xs sm:text-sm flex justify-between items-center gap-2">
-                <span className="truncate">{category === "Clothing and Footwear – Sneakers" ? "Sneaker Hub" : category === "Clothing and Footwear – Graduation regalia" ? "Graduation Regalia" : category}</span>
+                <span className="truncate">{category}</span>
                 <ArrowRight size={14} className="text-leaf shrink-0" />
               </div>
             </Link>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          {departmentCategories.slice(8).map((category) => (
+          {categories.slice(8).map((category) => (
             <Link
               key={category}
               href={`/products?category=${encodeURIComponent(category)}`}
