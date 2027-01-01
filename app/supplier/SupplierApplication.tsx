@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { MARKETPLACE_CATEGORIES, SOUTH_AFRICAN_PROVINCES, getErrorMessage } from "@/lib/types";
+import { MARKETPLACE_CATEGORIES, MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES, SOUTH_AFRICAN_PROVINCES, getErrorMessage } from "@/lib/types";
 
 export default function SupplierApplication() {
   const [busy, setBusy] = useState(false);
