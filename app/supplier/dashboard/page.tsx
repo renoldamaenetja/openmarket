@@ -41,7 +41,7 @@ export default async function SupplierDashboard() {
   const approved = supplier.status === "approved";
   const { data: weeklySalesData } = await db
     .from("supplier_weekly_sales_statement")
-    .select("week_start,week_end,order_number,paid_at,product_title_snapshot,quantity,base_unit_price_cents,supplier_amount_cents,openmarket_markup_cents,customer_product_total_cents,order_delivery_fee_cents,order_customer_total_cents")
+    .select("week_start,week_end,order_id,order_number,paid_at,product_title_snapshot,quantity,base_unit_price_cents,supplier_amount_cents,openmarket_markup_cents,customer_product_total_cents,order_delivery_fee_cents,order_customer_total_cents")
     .eq("supplier_id", supplier.id)
     .order("paid_at", { ascending: false })
     .limit(200);
