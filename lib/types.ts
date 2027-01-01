@@ -12,14 +12,18 @@ export const SOUTH_AFRICAN_PROVINCES = [
 
 export type Province = (typeof SOUTH_AFRICAN_PROVINCES)[number];
 
-export const MARKETPLACE_CATEGORIES = [
-  "Beauty & skincare",
+export const MARKETPLACE_CLOTHING_CATEGORIES = [
   "Clothing – T-shirts",
   "Clothing – Trousers",
   "Clothing – Graduation",
   "Clothing – Women",
   "Clothing – Men",
-  "Clothing – Footwear",
+] as const;
+
+export const MARKETPLACE_CATEGORIES = [
+  "Beauty & skincare",
+  ...MARKETPLACE_CLOTHING_CATEGORIES,
+  "Footwear",
   "Artificial flowers",
   "Fashion & footwear",
   "Bags & accessories",
