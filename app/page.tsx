@@ -17,6 +17,7 @@ import { createOptionalClient } from "@/lib/supabase/server";
 const categoryFallbackImages: Record<string, string> = {
   "Beauty & skincare": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700&q=80",
   "Clothing and Footwear": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80",
+  "Clothing and Footwear – Sneakers": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&q=80",
   "Artificial flowers": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700&q=80",
   "Bags & accessories": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&q=80",
   Perfumes: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700&q=80",
@@ -54,9 +55,14 @@ export default async function HomePage() {
   const liveProducts = await getActiveProducts();
   const featuredProducts = liveProducts.length > 0 ? liveProducts : products;
   const departmentCategories = [
-    ...categories.filter((category) => !category.startsWith("Clothing and Footwear – ")).slice(0, 1),
+    "Beauty & skincare",
     "Clothing and Footwear",
-    ...categories.filter((category) => !category.startsWith("Clothing and Footwear – ") && category !== "Beauty & skincare"),
+    "Clothing and Footwear – Sneakers",
+    "Electronics",
+    ...categories.filter((category) =>
+      !category.startsWith("Clothing and Footwear – ") &&
+      !["Beauty & skincare", "Electronics"].includes(category)
+    ),
   ];
   const departmentImage = (category: string) => {
     const matchingProduct = featuredProducts.find((product) =>
@@ -168,7 +174,7 @@ export default async function HomePage() {
                 }}
               />
               <div className="p-3 font-bold text-xs sm:text-sm flex justify-between items-center gap-2">
-                <span className="truncate">{category}</span>
+                <span className="truncate">{category === "Clothing and Footwear – Sneakers" ? "Sneakers" : category}</span>
                 <ArrowRight size={14} className="text-leaf shrink-0" />
               </div>
             </Link>
