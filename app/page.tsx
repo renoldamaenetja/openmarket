@@ -53,7 +53,14 @@ const HOW_IT_WORKS: HowItWorksStep[] = [
 
 export default async function HomePage() {
   const liveProducts = await getActiveProducts();
-  const featuredProducts = liveProducts.length > 0 ? liveProducts : products;
+  const availableProducts = liveProducts.length > 0 ? liveProducts : products;
+  // Show no more than one product from each supplier in the homepage showcase.
+  const featuredProducts = availableProducts.filter((product, index, all) => {
+    const supplierKey = product.supplierId || product.supplier.trim().toLowerCase();
+    return all.findIndex((candidate) =>
+      (candidate.supplierId || candidate.supplier.trim().toLowerCase()) === supplierKey
+    ) === index;
+  });
   const departmentCategories = [
     "Clothing and Footwear – Sneakers",
     "Electronics",
