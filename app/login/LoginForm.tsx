@@ -52,7 +52,7 @@ export default function LoginForm() {
           email: email.trim(),
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextUrl)}`,
+            emailRedirectTo: `https://openmarkets.vercel.app/auth/callback?next=${encodeURIComponent(nextUrl)}`,
           },
         });
         if (error) throw error;
@@ -65,7 +65,7 @@ export default function LoginForm() {
         }
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: `${window.location.origin}/auth/callback?next=/account`,
+          redirectTo: "https://openmarkets.vercel.app/auth/callback?next=/account",
         });
         if (error) throw error;
         setMessage("If an account exists for that email, a password reset link has been sent.");
