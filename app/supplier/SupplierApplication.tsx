@@ -115,15 +115,15 @@ export default function SupplierApplication() {
         What do you sell?
         <select name="category" required className="input-field mt-1.5">
           <option value="">Select your main category</option>
-          <optgroup label="Clothing">
-            {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => (
+          <optgroup label="Clothing and Footwear">
+            {MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES.map((category) => (
               <option key={category} value={category}>
-                {category.replace("Clothing – ", "")}
+                {category.replace("Clothing and Footwear – ", "")}
               </option>
             ))}
           </optgroup>
           {MARKETPLACE_CATEGORIES.filter(
-            (category) => !MARKETPLACE_CLOTHING_CATEGORIES.includes(category as (typeof MARKETPLACE_CLOTHING_CATEGORIES)[number])
+            (category) => !MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES.includes(category as (typeof MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES)[number])
           ).map((category) => (
             <option key={category} value={category}>{category}</option>
           ))}
