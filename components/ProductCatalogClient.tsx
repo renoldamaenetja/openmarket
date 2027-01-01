@@ -33,7 +33,9 @@ export default function ProductCatalogClient({
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     const list = products.filter((product) => {
-      if (selectedCategory && product.category !== selectedCategory) return false;
+      if (selectedCategory === "Clothing and Footwear") {
+        if (!product.category.startsWith("Clothing and Footwear – ")) return false;
+      } else if (selectedCategory && product.category !== selectedCategory) return false;
       if (dealsOnly && !product.badge && product.stock > 2) return false;
       if (normalized) {
         const haystack = `${product.title} ${product.category} ${product.description} ${product.supplier}`.toLowerCase();
@@ -123,12 +125,12 @@ export default function ProductCatalogClient({
         </button>
       </div>
 
-      <div className="py-5 space-y-4" role="group" aria-label="Filter by department">
-        <div className="flex flex-wrap gap-2">
+      <div className="py-5" role="group" aria-label="Filter by department">
+        <div className="flex gap-2 overflow-x-auto whitespace-nowrap pb-2 scrollbar-thin">
           <button
             type="button"
             onClick={() => setSelectedCategory("")}
-            className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+            className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
               !selectedCategory
                 ? "border-ink bg-ink text-white"
                 : "border-stone-300 bg-white text-ink hover:bg-stone-50"
@@ -143,7 +145,7 @@ export default function ProductCatalogClient({
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+              className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
                 selectedCategory === category
                   ? "border-ink bg-ink text-white"
                   : "border-stone-300 bg-white text-ink hover:bg-stone-50"
@@ -152,36 +154,37 @@ export default function ProductCatalogClient({
               {category}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("Clothing and Footwear")}
+            aria-pressed={selectedCategory === "Clothing and Footwear"}
+            className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+              selectedCategory === "Clothing and Footwear"
+                ? "border-ink bg-ink text-white"
+                : "border-stone-300 bg-white text-ink hover:bg-stone-50"
+            }`}
+          >
+            Clothing and Footwear
+          </button>
+          {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => {
+            const label = category.replace("Clothing and Footwear – ", "");
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                aria-pressed={selectedCategory === category}
+                className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${
+                  selectedCategory === category
+                    ? "border-ink bg-ink text-white"
+                    : "border-stone-300 bg-white text-ink hover:bg-stone-50"
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
-
-        <section className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
-          <div className="mb-3">
-            <h2 className="text-base font-black text-ink">Clothing and Footwear</h2>
-            <p className="text-xs text-stone-500 mt-0.5">Choose a subcategory.</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {MARKETPLACE_CLOTHING_CATEGORIES.map((category) => {
-              const label = category.replace("Clothing and Footwear – ", "");
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelectedCategory(category)}
-                  aria-pressed={selectedCategory === category}
-                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition min-h-[40px] ${
-                    selectedCategory === category
-                      ? "border-ink bg-ink text-white"
-                      : "border-stone-300 bg-white text-ink hover:bg-stone-100"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs text-stone-600">
