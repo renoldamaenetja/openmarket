@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Plus } from "lucide-react";
-import { useState, type MouseEvent } from "react";
+import { Check, Heart, Plus } from "lucide-react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { marketPriceCents, type Product } from "@/lib/demo-data";
 import { formatZar } from "@/lib/pricing";
 import { useCart } from "@/components/CartProvider";
@@ -10,6 +11,66 @@ import { useCart } from "@/components/CartProvider";
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const [justAdded, setJustAdded] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+  const [liked, setLiked] = useState(false);
+  const [likeBusy, setLikeBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const visitorKey = "openmarket-like-visitor-v1";
+    let visitorId = window.localStorage.getItem(visitorKey);
+    if (!visitorId) {
+      visitorId = window.crypto.randomUUID();
+      window.localStorage.setItem(visitorKey, visitorId);
+    }
+
+    async function loadLikes() {
+      try {
+        const supabase = createClient();
+        const [{ count, error: countError }, { data, error: ownError }] = await Promise.all([
+          supabase.from("product_likes").select("id", { count: "exact", head: true }).eq("product_id", product.id),
+          supabase.from("product_likes").select("id").eq("product_id", product.id).eq("visitor_id", visitorId).maybeSingle(),
+        ]);
+        if (!active) return;
+        if (!countError) setLikeCount(count ?? 0);
+        if (!ownError) setLiked(Boolean(data));
+      } catch {
+        // Keep the like control available if the live database is temporarily unavailable.
+      }
+    }
+    void loadLikes();
+    return () => { active = false; };
+  }, [product.id]);
+
+  async function handleLike(event: MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (likeBusy) return;
+    setLikeBusy(true);
+    const visitorId = window.localStorage.getItem("openmarket-like-visitor-v1");
+    if (!visitorId) {
+      setLikeBusy(false);
+      return;
+    }
+    try {
+      const supabase = createClient();
+      if (liked) {
+        const { error } = await supabase.from("product_likes").delete().eq("product_id", product.id).eq("visitor_id", visitorId);
+        if (error) throw error;
+        setLiked(false);
+        setLikeCount((count) => Math.max(0, count - 1));
+      } else {
+        const { error } = await supabase.from("product_likes").insert({ product_id: product.id, visitor_id: visitorId });
+        if (error && error.code !== "23505") throw error;
+        if (!error) setLikeCount((count) => count + 1);
+        setLiked(true);
+      }
+    } catch {
+      // Do not change the visible state when the database write fails.
+    } finally {
+      setLikeBusy(false);
+    }
+  }
   const priceCents = marketPriceCents(product.supplierPrice);
   const formattedPrice = formatZar(priceCents);
 
@@ -60,6 +121,16 @@ export default function ProductCard({ product }: { product: Product }) {
               Sample
             </span>
           )}
+          <button
+            type="button"
+            onClick={handleLike}
+            disabled={likeBusy}
+            aria-pressed={liked}
+            aria-label={liked ? `Unlike ${product.title}` : `Like ${product.title}`}
+            className={`absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-extrabold shadow-sm transition ${liked ? "bg-rose-600 text-white" : "bg-white/95 text-stone-700 hover:text-rose-600"}`}
+          >
+            <Heart size={14} fill={liked ? "currentColor" : "none"} /> {likeCount}
+          </button>
           {product.stock > 0 && product.stock <= 2 && (
             <span className="absolute bottom-2.5 left-2.5 bg-ink text-white rounded-full px-2.5 py-1 text-[10px] font-bold">
               Only {product.stock} left
