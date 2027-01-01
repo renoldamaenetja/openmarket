@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "openmarket-cookie-preferences-v1";
+const CONSENT_COOKIE = "openmarket_cookie_consent";
+const CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
 type Preferences = { necessary: true; analytics: boolean; marketing: boolean; savedAt: string };
 
 export default function CookieConsent() {
@@ -12,12 +14,25 @@ export default function CookieConsent() {
   const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
-    try { setVisible(!localStorage.getItem(STORAGE_KEY)); } catch { setVisible(true); }
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const cookieSaved = document.cookie.split("; ").some((item) => item.startsWith(`${CONSENT_COOKIE}=`));
+      setVisible(!saved && !cookieSaved);
+    } catch {
+      const cookieSaved = document.cookie.split("; ").some((item) => item.startsWith(`${CONSENT_COOKIE}=`));
+      setVisible(!cookieSaved);
+    }
   }, []);
 
   function save(nextAnalytics: boolean, nextMarketing: boolean) {
     const preferences: Preferences = { necessary: true, analytics: nextAnalytics, marketing: nextMarketing, savedAt: new Date().toISOString() };
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences)); } finally { setVisible(false); setSettingsOpen(false); }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+    } finally {
+      document.cookie = `${CONSENT_COOKIE}=saved; Max-Age=${CONSENT_MAX_AGE}; Path=/; SameSite=Lax; Secure`;
+      setVisible(false);
+      setSettingsOpen(false);
+    }
   }
 
   if (!visible) return <button type="button" className="cookie-reopen" onClick={() => setVisible(true)}>Cookie settings</button>;
