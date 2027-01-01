@@ -12,18 +12,20 @@ export const SOUTH_AFRICAN_PROVINCES = [
 
 export type Province = (typeof SOUTH_AFRICAN_PROVINCES)[number];
 
-export const MARKETPLACE_CLOTHING_CATEGORIES = [
-  "Clothing – T-shirts",
-  "Clothing – Trousers",
-  "Clothing – Graduation",
-  "Clothing – Women",
-  "Clothing – Men",
+export const MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES = [
+  "Clothing and Footwear – T-shirts",
+  "Clothing and Footwear – Trousers",
+  "Clothing and Footwear – Graduation regalia",
+  "Clothing and Footwear – Sneakers",
+  "Clothing and Footwear – Women's clothing",
+  "Clothing and Footwear – Men's clothing",
 ] as const;
+
+export const MARKETPLACE_CLOTHING_CATEGORIES = MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES;
 
 export const MARKETPLACE_CATEGORIES = [
   "Beauty & skincare",
   ...MARKETPLACE_CLOTHING_CATEGORIES,
-  "Footwear",
   "Artificial flowers",
   "Bags & accessories",
   "Perfumes",
