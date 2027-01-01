@@ -53,6 +53,12 @@ const HOW_IT_WORKS: HowItWorksStep[] = [
 export default async function HomePage() {
   const liveProducts = await getActiveProducts();
   const featuredProducts = liveProducts.length > 0 ? liveProducts : products;
+  const departmentImage = (category: string) => {
+    const matchingProduct = featuredProducts.find((product) => product.category === category);
+    if (matchingProduct?.image) return matchingProduct.image;
+    if (category.startsWith("Clothing and Footwear –")) return categoryImages["Fashion & footwear"];
+    return categoryImages[category] || "";
+  };
   const db = await createOptionalClient();
   let businessesRemaining = 25;
   if (db) {
@@ -151,7 +157,8 @@ export default async function HomePage() {
               <div
                 className="h-28 sm:h-36 image-cover group-hover:scale-[1.03] transition-transform duration-300"
                 style={{
-                  backgroundImage: `url('${categoryImages[category] || categoryImages["Home décor"]}')`,
+                  backgroundImage: departmentImage(category) ? `url('${departmentImage(category)}')` : "none",
+                  backgroundColor: departmentImage(category) ? undefined : "#eef1ed",
                 }}
               />
               <div className="p-3 font-bold text-xs sm:text-sm flex justify-between items-center gap-2">
