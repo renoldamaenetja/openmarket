@@ -6,6 +6,7 @@ export interface Product {
   title: string;
   category: string;
   supplier: string;
+  supplierId?: string;
   supplierPrice: number;
   image: string;
   images?: string[];
