@@ -14,10 +14,10 @@ import { getActiveProducts } from "@/lib/supabase/products";
 import ProductCard from "@/components/ProductCard";
 import { createOptionalClient } from "@/lib/supabase/server";
 
-const categoryImages: Record<string, string> = {
+const categoryFallbackImages: Record<string, string> = {
   "Beauty & skincare": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700&q=80",
+  "Clothing and Footwear": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80",
   "Artificial flowers": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700&q=80",
-  "Fashion & footwear": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80",
   "Bags & accessories": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&q=80",
   Perfumes: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700&q=80",
   "Home décor": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80",
@@ -53,6 +53,19 @@ const HOW_IT_WORKS: HowItWorksStep[] = [
 export default async function HomePage() {
   const liveProducts = await getActiveProducts();
   const featuredProducts = liveProducts.length > 0 ? liveProducts : products;
+  const departmentCategories = [
+    ...categories.filter((category) => !category.startsWith("Clothing and Footwear – ")).slice(0, 1),
+    "Clothing and Footwear",
+    ...categories.filter((category) => !category.startsWith("Clothing and Footwear – ") && category !== "Beauty & skincare"),
+  ];
+  const departmentImage = (category: string) => {
+    const matchingProduct = featuredProducts.find((product) =>
+      category === "Clothing and Footwear"
+        ? product.category.startsWith("Clothing and Footwear – ")
+        : product.category === category
+    );
+    return matchingProduct?.image || categoryFallbackImages[category] || categoryFallbackImages["Home décor"];
+  };
   const db = await createOptionalClient();
   let businessesRemaining = 25;
   if (db) {
@@ -142,7 +155,7 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          {categories.slice(0, 8).map((category) => (
+          {departmentCategories.slice(0, 8).map((category) => (
             <Link
               key={category}
               href={`/products?category=${encodeURIComponent(category)}`}
@@ -151,7 +164,7 @@ export default async function HomePage() {
               <div
                 className="h-28 sm:h-36 image-cover group-hover:scale-[1.03] transition-transform duration-300"
                 style={{
-                  backgroundImage: `url('${categoryImages[category] || categoryImages["Home décor"]}')`,
+                  backgroundImage: `url('${departmentImage(category)}')`,
                 }}
               />
               <div className="p-3 font-bold text-xs sm:text-sm flex justify-between items-center gap-2">
@@ -162,7 +175,7 @@ export default async function HomePage() {
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          {categories.slice(8).map((category) => (
+          {departmentCategories.slice(8).map((category) => (
             <Link
               key={category}
               href={`/products?category=${encodeURIComponent(category)}`}
