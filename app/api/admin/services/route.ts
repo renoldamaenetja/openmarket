@@ -18,7 +18,7 @@ export async function POST(request:Request){
  const db=await createOptionalClient();if(!db)return NextResponse.json({error:"Database unavailable."},{status:503});
  const {data:{user}}=await db.auth.getUser();if(!user)return NextResponse.json({error:"Unauthorized."},{status:401});
  const {data:staff}=await db.rpc("current_user_is_staff");if(!staff)return NextResponse.json({error:"Admin access required."},{status:403});
- const body=await readJsonRecord(request);const kind=readString(body,"kind");
+ const body=(await readJsonRecord(request)) ?? {};const kind=readString(body,"kind");
  if(kind==="provider"){
   const display_name=readString(body,"displayName").trim();const category=readString(body,"category");if(display_name.length<2||display_name.length>120||!categories.includes(category))return NextResponse.json({error:"Enter a valid provider name and category."},{status:400});
   const {data,error}=await db.from("service_providers").insert({display_name,category,bio:readString(body,"bio")||null,phone:readString(body,"phone")||null,whatsapp:readString(body,"whatsapp")||null,email:readString(body,"email")||null,location:readString(body,"location")||null,status:"active"}).select("*").single();
