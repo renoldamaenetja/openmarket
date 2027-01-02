@@ -13,6 +13,7 @@ interface NavItem {
 
 const PRIMARY_NAV: NavItem[] = [
   { href: "/products", label: "Shop" },
+  { href: "/services", label: "Book Services" },
   { href: "/lastcall", label: "LASTCALL" },
   { href: "/unsold-stock", label: "Clearance" },
   { href: "/requests", label: "Requests" },
