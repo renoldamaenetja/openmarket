@@ -221,9 +221,9 @@ export default async function AdminPage() {
             Staff access verified on the server. All moderation actions are logged to the audit trail.
           </p>
         </div>
-        <Link href="/admin/products" className="btn-leaf whitespace-nowrap">
+        <div className="flex flex-wrap gap-2"><Link href="/admin/services" className="btn-secondary whitespace-nowrap">Manage services & pricing</Link><Link href="/admin/products" className="btn-leaf whitespace-nowrap">
           + Add / manage products &amp; photos
-        </Link>
+        </Link></div>
       </div>
 
       <section className="soft-card p-5 mt-6">
