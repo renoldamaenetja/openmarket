@@ -1,2 +1,41 @@
 import LegalPage from "@/components/LegalPage";
-export default function ContactPage() { return <LegalPage title="Contact and privacy requests"><p>We will publish OPENMARKET's verified customer-support and privacy contact details here before launch.</p><h2>For now</h2><p>This is a development build and does not yet have a monitored public support inbox, registered operating-entity address or confirmed Information Officer contact. Do not submit identity documents, bank details or other sensitive information through this placeholder page.</p><h2>When support is activated</h2><p>Customers will be able to ask about orders, delivery, returns, refunds, complaints and account access. Privacy requests will include access, correction, deletion where permitted, objection and consent withdrawal. We will verify identity proportionately before disclosing or changing personal information.</p><h2>Regulator</h2><p>For independent POPIA information, visit <a href="https://inforegulator.org.za/popia/" target="_blank" rel="noreferrer">the Information Regulator</a>.</p></LegalPage>; }
+
+const supportEmail = "openmarket323@gmail.com";
+
+export default function ContactPage() {
+  return (
+    <LegalPage title="Contact and privacy requests">
+      <p>
+        For OPENMARKET customer support, supplier enquiries, business proposals and general
+        marketplace questions, email our official business inbox:
+      </p>
+      <p className="mt-3">
+        <a className="font-bold underline" href={`mailto:${supportEmail}`}>
+          {supportEmail}
+        </a>
+      </p>
+      <p>
+        Please include your order number or supplier business name where relevant. Do not email
+        passwords, full payment-card details or unnecessary identity documents.
+      </p>
+      <h2>Privacy requests</h2>
+      <p>
+        You may use the same address to request access to, correction of or deletion of personal
+        information where permitted by law. We may verify your identity proportionately before
+        disclosing or changing personal information.
+      </p>
+      <p>
+        OPENMARKET's registered operating-entity name, physical/postal address and confirmed
+        Information Officer details still need to be added to the final legal notices before
+        launch. This contact email does not replace those legal disclosures.
+      </p>
+      <h2>Regulator</h2>
+      <p>
+        For independent POPIA information, visit{" "}
+        <a href="https://inforegulator.org.za/popia/" target="_blank" rel="noreferrer">
+          the Information Regulator
+        </a>.
+      </p>
+    </LegalPage>
+  );
+}
