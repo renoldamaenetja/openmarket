@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { marketPriceCents, type Product } from "@/lib/demo-data";
-import { MARKETPLACE_CLOTHING_CATEGORIES } from "@/lib/types";
+import { MARKETPLACE_CLOTHING_CATEGORIES, MARKETPLACE_ELECTRONICS_CATEGORIES } from "@/lib/types";
 import ProductCard from "@/components/ProductCard";
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
@@ -193,6 +193,20 @@ export default function ProductCatalogClient({
           </div>
         )}
       </div>
+
+      {selectedCategory === "Electronics" || selectedCategory.startsWith("Electronics – ") ? (
+        <div className="mt-3 mb-4 rounded-2xl border border-stone-200 bg-white p-3" aria-label="Electronics subcategories">
+          <div className="mb-2 text-xs font-extrabold uppercase tracking-wide text-stone-500">Electronics</div>
+          <div className="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 scrollbar-thin">
+            <button type="button" onClick={() => setSelectedCategory("Electronics")} aria-pressed={selectedCategory === "Electronics"} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${selectedCategory === "Electronics" ? "border-ink bg-ink text-white" : "border-stone-300 bg-white text-ink hover:bg-stone-50"}`}>All electronics</button>
+            {MARKETPLACE_ELECTRONICS_CATEGORIES.map((category) => (
+              <button key={category} type="button" onClick={() => setSelectedCategory(category)} aria-pressed={selectedCategory === category} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition min-h-[38px] ${selectedCategory === category ? "border-ink bg-ink text-white" : "border-stone-300 bg-white text-ink hover:bg-stone-50"}`}>
+                {category.replace("Electronics – ", "")}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs text-stone-600">
         <span aria-live="polite">
