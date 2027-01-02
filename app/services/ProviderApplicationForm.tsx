@@ -9,7 +9,7 @@ const fieldClass = "mt-2 block min-h-[50px] w-full rounded-xl border-2 border-st
 const hintClass = "mt-1.5 block text-xs leading-5 text-stone-600";
 
 export default function ProviderApplicationForm() {
-  const [v, setV] = useState({ name: "", business: "", category: categories[0], location: "", channel: "WhatsApp", phone: "", whatsapp: "", email: "", description: "" });
+  const [v, setV] = useState({ name: "", business: "", category: categories[0], location: "", channel: "WhatsApp", phone: "", whatsapp: "", email: "", description: "", vehicleRegistration: "", vehicleColor: "", vehicleSpecs: "" });
   const [rows, setRows] = useState<ServiceRow[]>([{ name: "", details: "", price: "" }]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -24,7 +24,7 @@ export default function ProviderApplicationForm() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not submit your application.");
       const lines = payload.services.map((x, i) => `${i + 1}. ${x.name}\n   Details: ${x.details || "Not provided"}\n   Price: ${x.price || "To be discussed"}`).join("\n");
-      const body = `Hello OPENMARKET team,\n\nI have submitted my service provider application.\nName: ${v.name}\nBusiness: ${v.business || "Not provided"}\nCategory: ${v.category}\nLocation: ${v.location}\nPreferred contact: ${v.channel}\nPhone: ${v.phone}\nWhatsApp: ${v.whatsapp}\nEmail: ${v.email}\nServices:\n${lines}\nAdditional information: ${v.description}\n\nApplication reference: ${data.applicationId}\n\nThank you.`;
+      const body = `Hello OPENMARKET team,\n\nI have submitted my service provider application.\nName: ${v.name}\nBusiness: ${v.business || "Not provided"}\nCategory: ${v.category}\nLocation: ${v.location}\nPreferred contact: ${v.channel}\nPhone: ${v.phone}\nWhatsApp: ${v.whatsapp}\nEmail: ${v.email}\nVehicle registration: ${v.vehicleRegistration || "Not provided"}\nVehicle colour: ${v.vehicleColor || "Not provided"}\nVehicle specifications: ${v.vehicleSpecs || "Not provided"}\nServices:\n${lines}\nAdditional information: ${v.description}\n\nApplication reference: ${data.applicationId}\n\nThank you.`;
       setEmailLink("mailto:openmarket323@gmail.com?subject=" + encodeURIComponent("OPENMARKET service provider application - " + v.name) + "&body=" + encodeURIComponent(body));
       setMessage("Thank you! We have received and recorded your application. Our team will review your information and contact you using your preferred channel. Your services will not appear in the store unless our admin team approves them.");
     } catch (err) {
@@ -54,6 +54,15 @@ export default function ProviderApplicationForm() {
           </div>
         </section>
 
+        {v.category === "Transport & Bolt Drivers" && <section className="border-t border-stone-200 pt-7">
+          <h3 className="text-lg font-extrabold text-[#18221f]">Vehicle details</h3>
+          <p className="mt-1 text-sm text-stone-600">Required for Bolt and transport providers.</p>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            <label className="block text-sm font-bold text-[#26352e]">Vehicle registration / licence plate *<input required value={v.vehicleRegistration} onChange={e => change("vehicleRegistration", e.target.value.toUpperCase())} className={fieldClass} placeholder="e.g. ABC 123 L" /><span className={hintClass}>For admin verification; not displayed publicly by default.</span></label>
+            <label className="block text-sm font-bold text-[#26352e]">Vehicle colour *<input required value={v.vehicleColor} onChange={e => change("vehicleColor", e.target.value)} className={fieldClass} placeholder="e.g. White" /></label>
+            <label className="block text-sm font-bold text-[#26352e] sm:col-span-2">Optional vehicle specifications<textarea rows={3} value={v.vehicleSpecs} onChange={e => change("vehicleSpecs", e.target.value)} className={fieldClass} placeholder="Make, model, year, passenger capacity and other details" /></label>
+          </div>
+        </section>}
         <section className="border-t border-stone-200 pt-7">
           <div className="mb-4 flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1f6b50] text-sm font-black text-white">2</span><div><h3 className="text-lg font-extrabold text-[#18221f]">Contact information</h3><p className="text-sm text-stone-600">How should OPENMARKET reach you?</p></div></div>
           <div className="grid gap-5 sm:grid-cols-2">
