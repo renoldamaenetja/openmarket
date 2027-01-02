@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+const supportEmail = "openmarket323@gmail.com";
+
 export default function LegalFooter() {
   return (
     <footer className="legal-footer">
@@ -11,6 +13,12 @@ export default function LegalFooter() {
           <p className="mt-3 text-sm leading-6 max-w-sm">
             What you need. What businesses have. One connection. Starting locally in Limpopo with a nationwide South
             African vision.
+          </p>
+          <p className="mt-3 text-sm">
+            Business and customer support:{" "}
+            <a className="font-semibold underline" href={`mailto:${supportEmail}`}>
+              {supportEmail}
+            </a>
           </p>
           <small className="block mt-3">
             Development build. Live customer payments, supplier payouts and courier bookings are disabled until
