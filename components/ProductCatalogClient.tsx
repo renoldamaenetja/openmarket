@@ -35,6 +35,8 @@ export default function ProductCatalogClient({
     const list = products.filter((product) => {
       if (selectedCategory === "Clothing and Footwear") {
         if (!product.category.startsWith("Clothing and Footwear – ")) return false;
+      } else if (selectedCategory === "Electronics") {
+        if (product.category !== "Electronics" && !product.category.startsWith("Electronics – ")) return false;
       } else if (selectedCategory && product.category !== selectedCategory) return false;
       if (dealsOnly && !product.badge && product.stock > 2) return false;
       if (normalized) {
@@ -139,7 +141,9 @@ export default function ProductCatalogClient({
             All departments
           </button>
           {categories.filter((category) =>
-            !category.startsWith("Clothing and Footwear – ") && category !== "Fashion & footwear"
+            !category.startsWith("Clothing and Footwear – ") &&
+            !category.startsWith("Electronics – ") &&
+            category !== "Fashion & footwear"
           ).map((category) => (
             <button
               key={category}
