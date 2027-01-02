@@ -2,6 +2,8 @@ import Link from "next/link";
 import { createOptionalClient } from "@/lib/supabase/server";
 import SupplierApplication from "./SupplierApplication";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Join the OPENMARKET University Marketplace",
   description:
@@ -11,7 +13,7 @@ export const metadata = {
 
 export default async function SupplierPage() {
   const db = await createOptionalClient();
-  let hasSupplier = false;
+  let existingSupplierStatus: string | null = null;
   let businessesRemaining = 25;
 
   if (db) {
@@ -27,7 +29,7 @@ export default async function SupplierPage() {
           .select("id,status")
           .eq("owner_user_id", user.id)
           .maybeSingle();
-        hasSupplier = Boolean(supplier);
+        existingSupplierStatus = supplier?.status ?? null;
       }
     } catch {
       // Allow public supplier page to render even if auth lookup fails.
@@ -69,7 +71,7 @@ export default async function SupplierPage() {
           </p>
         </div>
 
-        {hasSupplier ? (
+        {existingSupplierStatus === "approved" ? (
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/supplier/dashboard" className="btn-leaf">
               Open supplier dashboard
@@ -79,7 +81,11 @@ export default async function SupplierPage() {
             </Link>
           </div>
         ) : (
-          <SupplierApplication />
+          <>
+            {existingSupplierStatus === "pending" && <p className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">You already have an application awaiting review. You can update your details and submit again below if something was missing.</p>}
+            {existingSupplierStatus === "rejected" && <p className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Your previous application was not approved. You may update your details and submit a new application below.</p>}
+            <SupplierApplication />
+          </>
         )}
       </div>
     </main>
