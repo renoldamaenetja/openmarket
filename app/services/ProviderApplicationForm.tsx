@@ -9,7 +9,7 @@ const fieldClass = "mt-2 block min-h-[50px] w-full rounded-xl border-2 border-st
 const hintClass = "mt-1.5 block text-xs leading-5 text-stone-600";
 
 export default function ProviderApplicationForm() {
-  const [v, setV] = useState({ name: "", business: "", category: categories[0], location: "", channel: "WhatsApp", phone: "", whatsapp: "", email: "", description: "", vehicleRegistration: "", vehicleColor: "", vehicleSpecs: "" });
+  const [v, setV] = useState({ name: "", business: "", category: categories[0], location: "", channel: "WhatsApp", phone: "", whatsapp: "", email: "", description: "", vehicleRegistration: "", vehicleType: "", vehicleColor: "", vehicleSpecs: "" });
   const [rows, setRows] = useState<ServiceRow[]>([{ name: "", details: "", price: "" }]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -24,7 +24,7 @@ export default function ProviderApplicationForm() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not submit your application.");
       const lines = payload.services.map((x, i) => `${i + 1}. ${x.name}\n   Details: ${x.details || "Not provided"}\n   Price: ${x.price || "To be discussed"}`).join("\n");
-      const body = `Hello OPENMARKET team,\n\nI have submitted my service provider application.\nName: ${v.name}\nBusiness: ${v.business || "Not provided"}\nCategory: ${v.category}\nLocation: ${v.location}\nPreferred contact: ${v.channel}\nPhone: ${v.phone}\nWhatsApp: ${v.whatsapp}\nEmail: ${v.email}\nVehicle registration: ${v.vehicleRegistration || "Not provided"}\nVehicle colour: ${v.vehicleColor || "Not provided"}\nVehicle specifications: ${v.vehicleSpecs || "Not provided"}\nServices:\n${lines}\nAdditional information: ${v.description}\n\nApplication reference: ${data.applicationId}\n\nThank you.`;
+      const body = `Hello OPENMARKET team,\n\nI have submitted my service provider application.\nName: ${v.name}\nBusiness: ${v.business || "Not provided"}\nCategory: ${v.category}\nLocation: ${v.location}\nPreferred contact: ${v.channel}\nPhone: ${v.phone}\nWhatsApp: ${v.whatsapp}\nEmail: ${v.email}\nVehicle registration: ${v.vehicleRegistration || "Not provided"}\nVehicle type: ${v.vehicleType || "Not provided"}\nVehicle colour: ${v.vehicleColor || "Not provided"}\nVehicle specifications: ${v.vehicleSpecs || "Not provided"}\nServices:\n${lines}\nAdditional information: ${v.description}\n\nApplication reference: ${data.applicationId}\n\nThank you.`;
       setEmailLink("mailto:openmarket323@gmail.com?subject=" + encodeURIComponent("OPENMARKET service provider application - " + v.name) + "&body=" + encodeURIComponent(body));
       setMessage("Thank you! We have received and recorded your application. Our team will review your information and contact you using your preferred channel. Your services will not appear in the store unless our admin team approves them.");
     } catch (err) {
@@ -59,8 +59,9 @@ export default function ProviderApplicationForm() {
           <p className="mt-1 text-sm text-stone-600">Required for Bolt and transport providers.</p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             <label className="block text-sm font-bold text-[#26352e]">Vehicle registration / licence plate *<input required value={v.vehicleRegistration} onChange={e => change("vehicleRegistration", e.target.value.toUpperCase())} className={fieldClass} placeholder="e.g. ABC 123 L" /><span className={hintClass}>For admin verification; not displayed publicly by default.</span></label>
-            <label className="block text-sm font-bold text-[#26352e]">Vehicle colour *<input required value={v.vehicleColor} onChange={e => change("vehicleColor", e.target.value)} className={fieldClass} placeholder="e.g. White" /></label>
-            <label className="block text-sm font-bold text-[#26352e] sm:col-span-2">Optional vehicle specifications<textarea rows={3} value={v.vehicleSpecs} onChange={e => change("vehicleSpecs", e.target.value)} className={fieldClass} placeholder="Make, model, year, passenger capacity and other details" /></label>
+            <label className="block text-sm font-bold text-[#26352e]">Vehicle type / make and model *<input required value={v.vehicleType} onChange={e => change("vehicleType", e.target.value)} className={fieldClass} placeholder="e.g. Toyota Corolla, VW Polo, sedan" /><span className={hintClass}>Tell customers what car you will arrive in.</span></label>
+            <label className="block text-sm font-bold text-[#26352e]">Vehicle colour *<input required value={v.vehicleColor} onChange={e => change("vehicleColor", e.target.value)} className={fieldClass} placeholder="e.g. White, silver or blue" /><span className={hintClass}>Enter the main exterior colour.</span></label>
+            <label className="block text-sm font-bold text-[#26352e] sm:col-span-2">Optional vehicle specifications<textarea rows={3} value={v.vehicleSpecs} onChange={e => change("vehicleSpecs", e.target.value)} className={fieldClass} placeholder="e.g. 2021 model, 4 doors, passenger seats, air conditioning or boot space" /><span className={hintClass}>Add any useful details customers should know. This field is optional.</span></label>
           </div>
         </section>}
         <section className="border-t border-stone-200 pt-7">
