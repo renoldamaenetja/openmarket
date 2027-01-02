@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createOptionalClient } from "@/lib/supabase/server";
-import { Sparkles, Scissors, Camera, Palette, PartyPopper, CarFront, ArrowRight, type LucideIcon } from "lucide-react";
+import { Sparkles, Scissors, Camera, Palette, PartyPopper, CarFront, Smartphone, ArrowRight, type LucideIcon } from "lucide-react";
 import ProviderApplicationForm from "./ProviderApplicationForm";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +12,7 @@ export const metadata = {
 const serviceOptions: { title: string; description: string; image: string; Icon: LucideIcon }[] = [
   { title: "Nails & Beauty", description: "Discover nail technicians and beauty professionals for treatments, nail art and personal-care appointments.", image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&q=85", Icon: Sparkles },
   { title: "Barbers", description: "Find local barbers for fresh cuts, fades, grooming and sharp finishing touches.", image: "https://images.pexels.com/photos/32329615/pexels-photo-32329615.jpeg?cs=srgb&dl=pexels-bulat369-1243575272-32329615.jpg&fm=jpg", Icon: Scissors },
+  { title: "Phone Repairs", description: "Find technicians for phone diagnostics, screen and battery replacements, charging-port repairs and other mobile-device fixes.", image: "https://images.unsplash.com/photo-1588508065123-287b28e013da?w=900&q=85", Icon: Smartphone },
   { title: "Photography", description: "Book photographers for portraits, celebrations, graduations, events and special moments.", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=85", Icon: Camera },
   { title: "Makeup Artists", description: "Explore makeup professionals for events, celebrations, photoshoots and your next special occasion.", image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=85", Icon: Palette },
   { title: "Party Organizers", description: "Connect with event planners and party teams for décor, coordination and memorable gatherings.", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=85", Icon: PartyPopper },
