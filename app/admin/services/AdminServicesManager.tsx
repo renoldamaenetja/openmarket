@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 
-const categories=["Nails & Beauty","Barbers","Photography","Makeup Artists","Party Organizers"];
+const categories=["Nails & Beauty","Barbers","Photography","Makeup Artists","Party Organizers","Transport & Bolt Drivers"];
 type Provider={id:string;display_name:string;category:string;bio:string|null;phone:string|null;whatsapp:string|null;email:string|null;location:string|null;status:string};
 type Service={id:string;provider_id:string;title:string;description:string|null;price_cents:number;duration_minutes:number|null;image_urls:string[];option_schema:any[];status:string};
 export default function AdminServicesManager({providers:initialProviders,services:initialServices}:{providers:Provider[];services:Service[]}){
