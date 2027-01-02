@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const categories = ["Nails & Beauty", "Barbers", "Photography", "Makeup Artists", "Party Organizers", "Transport & Bolt Drivers"];
+const categories = ["Nails & Beauty", "Barbers", "Phone Repairs", "Photography", "Makeup Artists", "Party Organizers", "Transport & Bolt Drivers"];
 type ServiceRow = { name: string; details: string; price: string };
 
 const fieldClass = "mt-2 block min-h-[50px] w-full rounded-xl border-2 border-stone-300 bg-white px-4 py-3 text-[15px] font-normal text-[#18221f] shadow-sm placeholder:text-stone-400 focus:border-[#1f6b50] focus:outline-none focus:ring-4 focus:ring-emerald-100";
