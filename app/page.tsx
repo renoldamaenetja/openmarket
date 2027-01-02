@@ -86,6 +86,9 @@ export default async function HomePage() {
               <Link href="/supplier" className="btn-secondary px-6">
                 Become a supplier
               </Link>
+              <Link href="/services#provider-application" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#1f6b50] bg-white px-6 py-3 text-sm font-bold text-[#18563f] transition hover:bg-[#edf4ef]">
+                Become a service provider <ArrowRight size={16} />
+              </Link>
             </div>
             <div className="mt-6 rounded-2xl border border-emerald-200 bg-white/85 p-4 max-w-md">\n              <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-leaf">OPENMARKET launch offer</div>\n              <div className="mt-1 text-2xl font-black">{businessesRemaining} of 25 free business places remaining</div>\n              <p className="mt-1 text-xs text-stone-600">Join OPENMARKET at no joining fee. The counter updates as business applications are submitted.</p>\n            </div>\n            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-stone-600">
               <span className="inline-flex gap-1.5 items-center">
