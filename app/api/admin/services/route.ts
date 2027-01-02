@@ -7,7 +7,7 @@ export async function PATCH(request:Request){
  const db=await createOptionalClient();if(!db)return NextResponse.json({error:"Database unavailable."},{status:503});
  const {data:{user}}=await db.auth.getUser();if(!user)return NextResponse.json({error:"Unauthorized."},{status:401});
  const {data:staff}=await db.rpc("current_user_is_staff");if(!staff)return NextResponse.json({error:"Admin access required."},{status:403});
- const body=await readJsonRecord(request);const id=readString(body,"id");const price=Number(body.price);const title=readString(body,"title").trim();
+ const body=(await readJsonRecord(request)) ?? {};const id=readString(body,"id");const price=Number(body.price);const title=readString(body,"title").trim();
  if(!id||title.length<2||title.length>140||!Number.isFinite(price)||price<=0||price>10000000)return NextResponse.json({error:"Enter a valid service and price."},{status:400});
  const images=readString(body,"images").split(/\\n|,/).map(x=>x.trim()).filter(Boolean);if(images.length>10||images.some(x=>!isValidHttpUrl(x)))return NextResponse.json({error:"Use up to 10 valid photo URLs."},{status:400});
  const {data,error}=await db.from("services").update({title,description:readString(body,"description")||null,price_cents:Math.round(price*100),image_urls:images,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
