@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createOptionalClient } from "@/lib/supabase/server";
+import ProviderApplicationForm from "./ProviderApplicationForm";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -40,6 +41,6 @@ export default async function ServicesPage() {
         </div> : <p className="mt-4 rounded-2xl bg-stone-50 p-5 text-sm text-stone-500">New {category.toLowerCase()} listings will appear here as providers are onboarded.</p>}
       </section>;
     })}
-    <div className="mt-12 rounded-2xl border border-stone-200 p-6"><h2 className="font-black text-xl">Are you a service provider?</h2><p className="text-sm text-stone-600 mt-2">Contact OPENMARKET to discuss your services, photos, availability and pricing. Listings are added by the OPENMARKET team after confirming details with you.</p><a className="inline-block mt-4 font-bold text-leaf" href="mailto:openmarket323@gmail.com?subject=OPENMARKET%20service%20provider">Contact OPENMARKET →</a></div>
+    <ProviderApplicationForm />
   </main>;
 }
