@@ -2,7 +2,7 @@ import {NextResponse} from "next/server";
 import {createOptionalClient} from "@/lib/supabase/server";
 import {readJsonRecord,readString,isValidHttpUrl} from "@/lib/types";
 
-const categories=["Nails & Beauty","Barbers","Photography","Makeup Artists","Party Organizers"];
+const categories=["Nails & Beauty","Barbers","Photography","Makeup Artists","Party Organizers","Transport & Bolt Drivers"];
 export async function PATCH(request:Request){
  const db=await createOptionalClient();if(!db)return NextResponse.json({error:"Database unavailable."},{status:503});
  const {data:{user}}=await db.auth.getUser();if(!user)return NextResponse.json({error:"Unauthorized."},{status:401});
