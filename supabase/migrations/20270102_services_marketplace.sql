@@ -89,3 +89,20 @@ with check (exists (select 1 from public.service_providers p where p.id = provid
 grant select on public.service_providers, public.services to anon, authenticated;
 grant select, insert, update on public.service_bookings to authenticated;
 grant select, insert, update, delete on public.service_providers, public.services to authenticated;
+
+-- Only staff can create or maintain providers and service listings.
+drop policy if exists "Staff manage service providers" on public.service_providers;
+create policy "Staff manage service providers" on public.service_providers
+for all to authenticated
+using ((select public.current_user_is_staff()))
+with check ((select public.current_user_is_staff()));
+drop policy if exists "Staff manage services" on public.services;
+create policy "Staff manage services" on public.services
+for all to authenticated
+using ((select public.current_user_is_staff()))
+with check ((select public.current_user_is_staff()));
+drop policy if exists "Staff manage service bookings" on public.service_bookings;
+create policy "Staff manage service bookings" on public.service_bookings
+for all to authenticated
+using ((select public.current_user_is_staff()))
+with check ((select public.current_user_is_staff()));
