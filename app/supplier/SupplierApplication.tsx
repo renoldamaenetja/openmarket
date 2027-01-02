@@ -34,8 +34,7 @@ export default function SupplierApplication() {
         setMessage("Please sign in before applying.");
         return;
       }
-      const { error } = await supabase.from("suppliers").insert({
-        owner_user_id: user.id,
+      const application = {
         business_name: String(form.get("business_name") || "").trim(),
         contact_email: String(form.get("email") || "").trim(),
         contact_phone: String(form.get("phone") || "").trim(),
@@ -44,11 +43,40 @@ export default function SupplierApplication() {
         province: String(form.get("province") || "Limpopo"),
         res: String(form.get("res") || "").trim() || null,
         terms_accepted_at: new Date().toISOString(),
-      });
+      };
+
+      // A previous attempt may already have created this user's supplier row.
+      // Update that pending/rejected application instead of failing on the unique owner_user_id constraint.
+      const { data: existing, error: lookupError } = await supabase
+        .from("suppliers")
+        .select("id,status")
+        .eq("owner_user_id", user.id)
+        .maybeSingle();
+      if (lookupError) throw lookupError;
+
+      if (existing?.status === "approved") {
+        setMessage("Your supplier application is already approved. Open your supplier dashboard to continue.");
+        return;
+      }
+      if (existing?.status === "suspended") {
+        setIsError(true);
+        setMessage("This supplier account is currently suspended. Please contact OPENMARKET support for help.");
+        return;
+      }
+
+      const { error } = existing
+        ? await supabase.from("suppliers").update({
+            ...application,
+            status: "pending",
+          }).eq("id", existing.id).eq("owner_user_id", user.id)
+        : await supabase.from("suppliers").insert({
+            ...application,
+            owner_user_id: user.id,
+          });
       if (error) throw error;
       formElement.reset();
       setMessage(
-        "Application submitted. Your application is pending review. If accepted, OPENMARKET will contact you about the separate participation and commercial agreement. No payment has been collected."
+        "Your application has been submitted or updated and is pending review. If accepted, OPENMARKET will contact you about the separate participation and commercial agreement. No payment has been collected."
       );
     } catch (err: unknown) {
       setIsError(true);
