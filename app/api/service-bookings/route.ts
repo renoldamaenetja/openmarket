@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   if(!db) return NextResponse.json({error:"Booking is temporarily unavailable."},{status:503});
   const {data:{user}}=await db.auth.getUser();
   if(!user) return NextResponse.json({error:"Please sign in before sending a booking request."},{status:401});
-  const body=await readJsonRecord(request);
+  const body=(await readJsonRecord(request)) ?? {};
   const serviceId=readString(body,"serviceId");
   const customerName=readString(body,"customerName");
   const customerEmail=readString(body,"customerEmail").toLowerCase();
@@ -21,6 +21,6 @@ export async function POST(request: Request) {
   const {data:service,error:serviceError}=await db.from("services").select("id,provider_id,price_cents").eq("id",serviceId).eq("status","active").single();
   if(serviceError||!service) return NextResponse.json({error:"This service is no longer available."},{status:404});
   const {data,error}=await db.from("service_bookings").insert({service_id:service.id,provider_id:service.provider_id,customer_user_id:user.id,customer_name:customerName,customer_email:customerEmail,customer_phone:customerPhone,requested_at:requestedAt,customer_notes:notes,preferences,reference_image_urls:images,quoted_price_cents:service.price_cents}).select("id,status").single();
-  if(error) return NextResponse.json({error:"Could not save your request. Please try again."},{status:400});
+  if(error) { const conflict = /service_bookings_provider_time_no_overlap|exclusion constraint/i.test(error.message ?? ""); return NextResponse.json({error:conflict?"That provider already has a booking request around this time. Please choose another time.":"Could not save your request. Please try again."},{status:conflict?409:400}); }
   return NextResponse.json({booking:data},{status:201});
 }
