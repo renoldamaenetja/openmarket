@@ -4,10 +4,10 @@ import { createOptionalClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Book Services | OPENMARKET",
-  description: "Discover local beauty, barber, photography, makeup and event services on OPENMARKET.",
+  description: "Discover local beauty, barber, photography, makeup, event and transport services on OPENMARKET.",
 };
 
-const categories = ["Nails & Beauty", "Barbers", "Photography", "Makeup Artists", "Party Organizers"];
+const categories = ["Nails & Beauty", "Barbers", "Photography", "Makeup Artists", "Party Organizers","Transport & Bolt Drivers"];
 
 function zar(cents: number) {
   return new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR" }).format(cents / 100);
