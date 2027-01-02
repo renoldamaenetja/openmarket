@@ -26,7 +26,7 @@ function zar(cents: number) {
 export default async function ServicesPage() {
   const db = await createOptionalClient();
   const { data: services } = db
-    ? await db.from("services").select("id,title,description,price_cents,duration_minutes,image_urls,service_providers!inner(id,display_name,category,location)").eq("status", "active").order("created_at", { ascending: false }).limit(100)
+    ? await db.from("services").select("id,title,description,price_cents,duration_minutes,image_urls,service_providers!inner(id,display_name,category,location,image_urls)").eq("status", "active").order("created_at", { ascending: false }).limit(100)
     : { data: [] as any[] };
 
   return <main className="container min-h-screen py-8 sm:py-12">
@@ -60,7 +60,7 @@ export default async function ServicesPage() {
         <div className="flex items-end justify-between gap-3"><div><p className="eyebrow">Explore providers</p><h2 className="text-2xl font-black mt-1">{category}</h2></div></div>
         {items.length ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
           {items.map((item: any) => <article key={item.id} className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-            {item.image_urls?.[0] ? <img src={item.image_urls[0]} alt={item.title} className="w-full aspect-[4/3] object-cover" /> : <div className="aspect-[4/3] bg-stone-100 flex items-center justify-center text-stone-400 font-semibold">Service photos coming soon</div>}
+            {(item.service_providers?.image_urls?.[0]||item.image_urls?.[0]) ? <img src={item.service_providers?.image_urls?.[0]||item.image_urls?.[0]} alt={item.title} className="w-full aspect-[4/3] object-cover" /> : <div className="aspect-[4/3] bg-stone-100 flex items-center justify-center text-stone-400 font-semibold">Service photos coming soon</div>}
             <div className="p-5"><p className="text-xs uppercase tracking-wide text-leaf font-bold">{item.service_providers?.display_name}</p><h3 className="text-lg font-black mt-1">{item.title}</h3><p className="text-sm text-stone-600 mt-2 line-clamp-3">{item.description}</p><div className="flex justify-between items-center gap-2 mt-5 pt-4 border-t border-stone-100"><div><p className="text-xl font-black">{zar(item.price_cents)}</p>{item.duration_minutes && <p className="text-xs text-stone-500">{item.duration_minutes} minutes</p>}</div><Link href={`/services/${item.id}`} className="btn-leaf px-4 py-2 text-sm">View & book</Link></div>{item.service_providers?.location && <p className="text-xs text-stone-500 mt-3">{item.service_providers.location}</p>}</div>
           </article>)}
         </div> : <p className="mt-4 rounded-2xl bg-stone-50 p-5 text-sm text-stone-500">New {category.toLowerCase()} listings will appear here as providers are onboarded.</p>}
