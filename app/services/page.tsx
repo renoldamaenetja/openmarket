@@ -11,7 +11,7 @@ export const metadata = {
 
 const serviceOptions: { title: string; description: string; image: string; Icon: LucideIcon }[] = [
   { title: "Nails & Beauty", description: "Discover nail technicians and beauty professionals for treatments, nail art and personal-care appointments.", image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&q=85", Icon: Sparkles },
-  { title: "Barbers", description: "Find local barbers for fresh cuts, fades, grooming and sharp finishing touches.", image: "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=900&q=85", Icon: Scissors },
+  { title: "Barbers", description: "Find local barbers for fresh cuts, fades, grooming and sharp finishing touches.", image: "https://images.unsplash.com/photo-1771489465791-00ee339a9c92?auto=format&fit=crop&fm=jpg&q=85&w=1200", Icon: Scissors },
   { title: "Photography", description: "Book photographers for portraits, celebrations, graduations, events and special moments.", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=85", Icon: Camera },
   { title: "Makeup Artists", description: "Explore makeup professionals for events, celebrations, photoshoots and your next special occasion.", image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=85", Icon: Palette },
   { title: "Party Organizers", description: "Connect with event planners and party teams for décor, coordination and memorable gatherings.", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=85", Icon: PartyPopper },
