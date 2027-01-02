@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {createOptionalClient} from "@/lib/supabase/server";
 import {readJsonRecord,readString} from "@/lib/types";
-const categories=["Nails & Beauty","Barbers","Photography","Makeup Artists","Party Organizers","Transport & Bolt Drivers"];
+const categories=["Nails & Beauty","Barbers","Phone Repairs","Photography","Makeup Artists","Party Organizers","Transport & Bolt Drivers"];
 export async function POST(request:Request){
  const db=await createOptionalClient();if(!db)return NextResponse.json({error:"Applications are temporarily unavailable."},{status:503});
  const b=(await readJsonRecord(request))??{};
