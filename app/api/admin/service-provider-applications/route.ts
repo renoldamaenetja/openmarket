@@ -12,7 +12,7 @@ export async function PATCH(request:Request){
  if(app.status!=="pending")return NextResponse.json({error:"This application has already been reviewed."},{status:409});
  let providerId:string|null=null;
  if(status==="approved"){
-  const {data:provider,error:createError}=await db.from("service_providers").insert({display_name:app.business_name||app.applicant_name,category:app.category,bio:app.description,phone:app.phone,whatsapp:app.whatsapp,email:app.email,location:app.location,vehicle_registration:app.vehicle_registration,vehicle_color:app.vehicle_color,vehicle_specs:app.vehicle_specs,image_urls:photoUrl?[photoUrl]:[],status:"active"}).select("id").single();
+  const {data:provider,error:createError}=await db.from("service_providers").insert({display_name:app.business_name||app.applicant_name,category:app.category,bio:app.description,phone:app.phone,whatsapp:app.whatsapp,email:app.email,location:app.location,vehicle_registration:app.vehicle_registration,vehicle_type:app.vehicle_type,vehicle_color:app.vehicle_color,vehicle_specs:app.vehicle_specs,image_urls:photoUrl?[photoUrl]:[],status:"active"}).select("id").single();
   if(createError||!provider)return NextResponse.json({error:"Could not create the approved provider record."},{status:400});
   providerId=provider.id;
  }
