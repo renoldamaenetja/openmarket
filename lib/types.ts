@@ -23,6 +23,11 @@ export const MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES = [
 
 export const MARKETPLACE_CLOTHING_CATEGORIES = MARKETPLACE_CLOTHING_FOOTWEAR_CATEGORIES;
 
+export const MARKETPLACE_ELECTRONICS_CATEGORIES = [
+  "Electronics – iPhones",
+  "Electronics – Androids",
+] as const;
+
 export const MARKETPLACE_CATEGORIES = [
   "Beauty & skincare",
   ...MARKETPLACE_CLOTHING_CATEGORIES,
@@ -31,6 +36,7 @@ export const MARKETPLACE_CATEGORIES = [
   "Perfumes",
   "Home décor",
   "Electronics",
+  ...MARKETPLACE_ELECTRONICS_CATEGORIES,
   "Hair & beauty tools",
   "Gifts & occasions",
   "Toys & games",
